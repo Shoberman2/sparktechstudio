@@ -195,7 +195,7 @@ export function Privacy() {
       <h2>Paying Through Whop</h2>
       <p>The membership and the Get Found Fix are paid on Whop’s checkout. Whop takes your payment details and email, and the website address you give for the Get Found Fix, under <a href="https://whop.com/privacy/" target="_blank" rel="noreferrer">Whop’s privacy policy</a>, and tells us who paid, so we can start your work. If you use a button that opens Whop, we count the click the same way we count the other buttons; for the Get Found Fix we also note the score range you got (for example 50 to 79), never your site.</p>
       <h2>The Website Grader</h2>
-      <p>When you grade a site, our server fetches that site’s public homepage, its robots.txt and its llms.txt. We don’t keep the address or the result. The full report is shown on the page, and we never ask for your email.</p>
+      <p>When you grade a site, our server fetches that site’s public homepage, its robots.txt and its llms.txt. We don’t keep the address or the result. The full report is shown on the page, and we never ask for your email. If we sent you a link to your own score, the check runs as the page opens, and the address in that link is removed before the visit is counted.</p>
       <h2>What We Do With It</h2>
       <p>We use it to reply and to talk about your project. We don’t sell it, rent it, or add you to a mailing list.</p>
       <h2>Hosting</h2>

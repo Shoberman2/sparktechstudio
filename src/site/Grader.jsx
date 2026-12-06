@@ -11,6 +11,10 @@ import { FIX_KIT } from './facts.js'
 // the score counts up last. Nothing ticks before its work is done.
 // The full report is on the page: every fix with its details (which images, which links, what the title says), then
 // everything that passed with what we found. No email, nothing stored (founder, 2026-11-21).
+// Personal checker links (2026-12-06, from the two-week funnel readout: 4 people opened the checker, none typed an
+// address): /grader?url=theirbusiness.com runs the check for that site as soon as the page opens, so outreach can say
+// "here's your score". Those runs, and the clicks in their results, are counted as `link` / `grader-link`.
+// src/main.jsx keeps the address out of analytics. Link format: README, "Personal checker links".
 
 // The workflow, left to right. `ids` are the checks (src/lib/grade.js) each stage reports on.
 const STAGES = [
@@ -78,6 +82,12 @@ function Score({ score }) {
   </div>
 }
 
+// Only something that looks like a website address runs on its own; anything else waits for the visitor
+const linkSite = () => {
+  const site = (new URLSearchParams(window.location.search).get('url') || '').trim().slice(0, 300)
+  return /^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?([/?#].*)?$/i.test(site) ? site : ''
+}
+
 const fresh = () => STAGES.map((s, i) => ({ ...s, state: i === 0 ? 'active' : 'wait', note: '' }))
 
 export default function Grader({ where = 'page' }) {
@@ -87,16 +97,15 @@ export default function Grader({ where = 'page' }) {
   const [host, setHost] = useState('')
   const [error, setError] = useState('')
   const [result, setResult] = useState(null)
+  const [from, setFrom] = useState(where) // where this run started: this page's `where`, or `link`
   const out = useRef(null)
   const set = (k, state, note = '') => setStages(all => all.map(s => s.k === k ? { ...s, state, note } : s))
 
-  async function run(e) {
-    e.preventDefault()
-    const site = url.trim()
-    if (!site || state === 'running') return
+  async function start(site, how) {
+    setFrom(how)
     setHost(site.replace(/^https?:\/\//, '').replace(/\/.*$/, ''))
     setStages(fresh()); setState('running'); setError(''); setResult(null)
-    track('grader_run', { where })
+    track('grader_run', { where: how })
     try {
       const page = await ask(site, 'page')
       setHost(page.url.replace(/^https?:\/\//, '').replace(/\/$/, ''))
@@ -110,13 +119,29 @@ export default function Grader({ where = 'page' }) {
       set('score', 'done', `${graded.score} of 100`)
       setResult({ ...graded, url: page.url })
       setState('done')
-      track('grader_done', { where, score: graded.score })
+      track('grader_done', { where: how, score: graded.score })
       requestAnimationFrame(() => out.current?.focus())
     } catch (err) {
       setError(err.message)
       setState('error')
     }
   }
+
+  function run(e) {
+    e.preventDefault()
+    const site = url.trim()
+    if (!site || state === 'running') return
+    start(site, where)
+  }
+
+  // A personal checker link: run once for the address in ?url=, as if the visitor had typed it. Started from a timer
+  // that the cleanup cancels, so React's development double-mount still runs it exactly once.
+  useEffect(() => {
+    const site = where === 'page' ? linkSite() : ''
+    if (!site) return
+    const t = setTimeout(() => { setUrl(site); start(site, 'link') }, 0)
+    return () => clearTimeout(t)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps -- once, when the page opens
 
   const shown = result ? result.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : ''
 
@@ -169,8 +194,8 @@ export default function Grader({ where = 'page' }) {
         <h3>Want Us To Fix These?</h3>
         {result.fixes.length > 0 && <p>Or get the fixes ready to paste, with a short video, in 3 business days for {FIX_KIT.price}. It counts toward your first month if you join within 30 days.</p>}
         <div className="actions">
-          <Book from={`grader-${where}`} />
-          {result.fixes.length > 0 && <a className="btn ghost" href={FIX_KIT.checkout} target="_blank" rel="noopener" onClick={() => track('fix_kit_click', { from: `grader-${where}`, score: result.score >= 80 ? '80+' : result.score >= 50 ? '50-79' : 'under-50' })}>Get the fixes for {FIX_KIT.price}</a>}
+          <Book from={`grader-${from}`} />
+          {result.fixes.length > 0 && <a className="btn ghost" href={FIX_KIT.checkout} target="_blank" rel="noopener" onClick={() => track('fix_kit_click', { from: `grader-${from}`, score: result.score >= 80 ? '80+' : result.score >= 50 ? '50-79' : 'under-50' })}>Get the fixes for {FIX_KIT.price}</a>}
         </div>
       </div>
 

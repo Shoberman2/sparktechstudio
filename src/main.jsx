@@ -15,6 +15,17 @@ const isLabPath = window.location.pathname.startsWith('/mockups')
 const DesignLab = lazy(() => labFont().then(() => import('./designs/DesignLab.jsx')))
 const isDesignPath = window.location.pathname.startsWith('/designs')
 
+// Personal checker links carry a business's website address (/grader?url=...). Analytics never receives it: only the
+// `url` parameter is removed; the path and utm_* stay, so link visits are still counted by outreach lane. See /privacy.
+const withoutAddress = event => {
+  try {
+    const u = new URL(event.url)
+    if (!u.searchParams.has('url')) return event
+    u.searchParams.delete('url')
+    return { ...event, url: u.toString() }
+  } catch { return event }
+}
+
 initUtm()
 initBooking()
 const root = document.getElementById('root')
@@ -31,7 +42,7 @@ const tree = (
     ) : (
       <App />
     )}
-    <Analytics />
+    <Analytics beforeSend={withoutAddress} />
   </StrictMode>
 )
 // Site pages arrive prerendered (scripts/prerender.mjs), so hydrate them; the labs still render from an empty root
