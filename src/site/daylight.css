@@ -1,9 +1,4 @@
-@import '@fontsource/geist-sans/latin-400.css';
-@import '@fontsource/geist-sans/latin-600.css';
-@import '@fontsource/geist-sans/latin-800.css';
-
 .st.st-daylight {
-  --sans: 'Geist Sans', ui-sans-serif, system-ui, sans-serif;
   --ink: #191918;
   --ink-2: #45453f;
   --ink-3: #5b5b53;
@@ -16,8 +11,8 @@
   line-height: 1.5;
 }
 .st-daylight h1, .st-daylight h2, .st-daylight h3 {
-  font-weight: 800;
-  letter-spacing: -.062em;
+  font-weight: 700;
+  letter-spacing: -.035em;
   line-height: .98;
 }
 .st-daylight h1 { font-size: clamp(48px, 7.7vw, 112px); }
@@ -63,8 +58,8 @@
   color: var(--ink);
   justify-self: start;
   font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -.06em;
+  font-weight: 700;
+  letter-spacing: -.04em;
 }
 .st-daylight .nav-links { margin: 0; gap: clamp(10px, 2vw, 24px); }
 .st-daylight .nav-links a { color: var(--ink); font-weight: 600; }
@@ -170,8 +165,8 @@ html.rv .st-daylight .path-rail li:not(.done) .rc circle { fill: #fff; stroke: v
 .st-daylight .day-checker dt {
   color: var(--ink);
   font-size: clamp(34px, 4vw, 46px);
-  font-weight: 800;
-  letter-spacing: -.07em;
+  font-weight: 700;
+  letter-spacing: -.045em;
 }
 .st-daylight .day-price-layout {
   display: grid;
