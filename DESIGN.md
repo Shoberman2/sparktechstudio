@@ -1,5 +1,9 @@
 # Design System — SparkTech Studio
 
+## Editorial (2026-12-11)
+
+Spencer selected Editorial. Keep the Daylight spark artwork and colors. Use self-hosted DM Sans, flat gold or outlined buttons with no glow, and a headline that names the services. Show websites, SEO and GEO, AI agents and apps in alternating sections before How It Works. The service links jump to each example, including legacy fragments. Use labeled examples and SparkTech's own checker snapshot. No client work. The inquiry and order demos only change local display state.
+
 ## Daylight (2026-12-11)
 
 Spencer chose Daylight after comparing a white and gold direction with a dark opening. The site shows what SparkTech offers without displaying portfolio work. The homepage leads with a large two-line Instrument Sans headline and the studio's gold spark. Use ink on white, gold for focus and selected states, and one dark closing band. The checker and service pages share the same type, buttons, footer and light ground. Spencer asked to change the release typeface, so Daylight uses the previously selected Instrument Sans at 700 for display headings.
