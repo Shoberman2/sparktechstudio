@@ -20,16 +20,6 @@ export const WHOP = {
   checkoutReady: true,
 }
 
-// The Get Found Fix (Spencer, 2026-11-25: the cheaper step before the membership). One payment of $47 on Whop for
-// ready-to-paste SEO and AEO fixes and a short video within 3 business days, delivered by hand (briefs/get-found-fix.md).
-// It counts toward the membership's first month if they join within 30 days. Offered only after the free checker finds
-// something to fix. Product prod_DpJhIL7YjdVxt, variant plan_eVIf0MKH0Qn3N (the checkout asks for their website).
-export const FIX_KIT = {
-  price: '$47',
-  product: 'https://whop.com/sparktech-studios/sparktech-get-found-fix/',
-  checkout: 'https://whop.com/checkout/plan_eVIf0MKH0Qn3N',
-}
-
 // Social accounts, shown in the footer. An entry with no url is left out.
 // When these are filled, also add them as "sameAs" on the Organization in index.html's JSON-LD (Whop is there already).
 // TODO(Spencer): paste the real profile links. Do not guess them.
@@ -42,16 +32,14 @@ export const SOCIALS = [
   { name: 'TikTok', url: '' },
 ]
 
-// Spencer, 2026-11-16 (PR #5, merged 2026-11-21): SparkTech services are a flat $500 a month per business, no matter what.
-// Spencer, 2026-11-21: the price shows on the membership card, and every other source (FAQ, llms.txt, the assistant,
-// structured data) states it the same way. Service pages show no price section.
+// The $500 website membership remains the standard offer. Custom packages have a written scope and quote.
 export const pricing = {
-  site: { name: 'SparkTech services', price: '$500', unit: 'a month', scope: 'A flat $500 a month per business, no matter what. It covers the build, maintenance and your updates, with no build fee.', short: 'Build, maintenance and updates. One price.' },
+  site: { name: 'Website Membership', price: '$500', unit: 'a month', scope: 'The $500 monthly website membership covers design, hosting, maintenance and updates, with no build fee. It is month to month through Whop.', short: 'Design, hosting, maintenance and updates.' },
 }
-export const scoped = 'Every service is a flat $500 a month per business, no matter what.'
+export const customQuote = 'Get a written scope and quote for a specific build.'
+export const scoped = 'Choose the $500 monthly website membership or book a call for a custom project package.'
 
-// The membership as a schema.org Offer, shared by the home page and every service page (every service is the same flat
-// price). The price is per one month (referenceQuantity, unitCode MON is UN/CEFACT "month"). No billingDuration: that
+// The membership as a schema.org Offer. The price is per month (UN/CEFACT unitCode MON). No billingDuration: that
 // would read as a one-month contract, and the membership is month to month with no end date.
 export const membershipOffer = {
   '@type': 'Offer',
@@ -71,7 +59,7 @@ export const serviceList = [
   { slug: 'web-design', path: '/services/web-design', nav: 'Websites', line: 'A fast, clear site that gets you calls.' },
   { slug: 'ai-agents', path: '/services/ai-agents', nav: 'AI agents', line: 'AI that answers, sorts and follows up for you.' },
   { slug: 'website-updates', path: '/services/retainers', nav: 'Website updates', line: 'We edit your site and keep it current.' },
-  { slug: 'seo-aeo', path: '/services/seo-aeo', nav: 'SEO and AEO', line: 'Get found on Google and in AI answers like ChatGPT and Perplexity.' },
+  { slug: 'seo-aeo', path: '/services/seo-aeo', nav: 'SEO and GEO', line: 'Get found on Google and in AI answers like ChatGPT and Perplexity.' },
   { slug: 'ai-app-development', path: '/services/ai-app-development', nav: 'AI apps', line: 'Apps where the AI does the main job.' },
   { slug: 'web-app-development', path: '/services/web-app-development', nav: 'Web apps', line: 'Dashboards, portals and tools.' },
   { slug: 'startup-mvp', path: '/services/startup-mvp', nav: 'MVPs', line: 'A first version real people can use.' },
@@ -99,15 +87,14 @@ export function knowledge() {
     'When someone wants a project, a quote or details, point them to the "Book a call" button on the page, or email ' + EMAIL + '.',
     '',
     'FACTS',
-    'SparkTech Studios is an independent studio. Never name the founder or any person at the studio. Do not state a city or location for the studio. Legal entity: SparkTech Studios, Inc. It builds websites, sets up AI agents, and does SEO and AEO for businesses, and builds out startups. Not affiliated with sparktechstudios.com (Ontario).',
+    'SparkTech Studios is an independent studio. Never name the founder or any person at the studio. Do not state a city or location for the studio. Legal entity: SparkTech Studios, Inc. It builds websites, sets up AI agents, and does SEO and GEO for businesses, and builds out startups. Not affiliated with sparktechstudios.com (Ontario).',
     'Services: ' + serviceList.map(s => `${s.nav} (${s.line})`).join('; ') + '.',
     'AI agents: we set up AI agents that do real work for a business, like answering questions, sorting requests and following up, with a person approving what matters.',
-    'Prices: SparkTech services are a flat $500 a month per business, no matter what: websites, SEO and AEO, AI agents, AI apps, web apps and MVPs. It covers the build, maintenance and updates, with no build fee. Never quote any other price.',
+    'Prices: ' + pricing.site.scope + ' For custom projects, book a call for a written scope and quote. Never invent a custom price.',
     'How a project runs: a call, then a written scope (what we build, what it costs, when; ownership, access and support are spelled out there), then build and launch. Maintenance and updates are part of the same monthly price.',
-    'SEO and AEO: we help a business get found on Google (SEO) and named in AI answers from tools like ChatGPT and Perplexity (AEO). We fix the site basics, write pages that answer real customer questions, and make the business facts easy for AI tools to cite. Price: the flat $500 a month. Never promise rankings or results. Details on /services/seo-aeo.',
-    'The flat $500 a month covers building, maintaining and updating. There is no separate build fee.',
+    'SEO and GEO: we help a business get found on Google (SEO) and named in AI answers from tools like ChatGPT and Perplexity (GEO). We fix the site basics, write pages that answer real customer questions, and make the business facts easy for AI tools to cite. The scope says which work is included. Never promise rankings or results. Details on /services/seo-aeo.',
     'We build out startups. Do not name or list any product, startup or company we have built; if asked, say we can talk through past work on a call.',
-    'Free SEO and AEO checker at /grader, which we built ourselves: enter a website address and get a score out of 100 with a ranked list of fixes. It gives an overall score plus an SEO score (Google) and an AEO score (AI answers). SEO checks: mobile setup, HTTPS, title and description, the main heading, image alt text, share preview tags, broken links and a clear way to contact the business. AEO checks: whether AI tools like ChatGPT, Claude and Perplexity are allowed to read the site, structured data, a business entry AI can quote, whether the words are readable without JavaScript, answers to customer questions (FAQ), and an llms.txt file. No email needed to see the score.',
+    'Free SEO and GEO checker at /grader, which we built ourselves: enter a website address and get a score out of 100 with a ranked list of fixes. It gives an overall score plus an SEO score (Google) and a GEO score (AI answers). SEO checks: mobile setup, HTTPS, title and description, the main heading, image alt text, share preview tags, broken links and a clear way to contact the business. GEO checks: whether AI tools like ChatGPT, Claude and Perplexity are allowed to read the site, structured data, a business entry AI can quote, whether the words are readable without JavaScript, answers to customer questions (FAQ), and an llms.txt file. No email needed to see the score.',
     'We reply within two business days. Pages: /services, /services/ai-agents, /services/seo-aeo, /services/retainers, /grader.',
   ].join('\n')
 }

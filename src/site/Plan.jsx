@@ -56,9 +56,23 @@ export function PlanCard() {
     }
     const rest = () => { t.x = 0; t.y = 0; t.lift = 0; kick() }
     const flip = () => { flipped = !flipped; t.flip = flipped ? 1 : 0; kick() }
+    const onKeyDown = event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault()
+        if (!event.repeat) flip()
+      }
+    }
     const onDown = e => { down = { x: e.clientX, y: e.clientY } }
     const onUp = e => { if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 8) flip(); down = null; if (e.pointerType !== 'mouse') rest() }
-    if (still) { st.addEventListener('click', flip); return () => st.removeEventListener('click', flip) }
+    st.addEventListener('keydown', onKeyDown)
+    if (still) {
+      st.addEventListener('click', flip)
+      return () => {
+        cancelAnimationFrame(raf)
+        st.removeEventListener('keydown', onKeyDown)
+        st.removeEventListener('click', flip)
+      }
+    }
     zone.addEventListener('pointermove', aim)
     zone.addEventListener('pointerleave', rest)
     st.addEventListener('pointerdown', onDown)
@@ -72,9 +86,9 @@ export function PlanCard() {
   }, [])
   return <div className="pl pl-a">
     <div className="mc-wrap">
-      <div className="mc-stage" ref={stage} aria-hidden="true">
+      <div className="mc-stage" ref={stage} role="button" tabIndex={0} aria-label="Flip membership card">
         <div className="mc-shadow" ref={shadow} />
-        <div className="mc" ref={card}>
+        <div className="mc" ref={card} aria-hidden="true">
           {Array.from({ length: EDGE }, (_, i) => <i key={i} className="mc-edge" style={{ transform: `translateZ(${(i - (EDGE - 1) / 2).toFixed(1)}px)` }} />)}
           <div className="mc-face mc-front">
             <div className="mc-row"><p className="mc-brand"><img src="/favicon-tab.svg" alt="" width="28" height="28" /><span>SparkTech Studios</span></p><Contactless /></div>

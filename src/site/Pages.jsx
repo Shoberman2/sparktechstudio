@@ -1,6 +1,6 @@
 import { workSlugs, pricing, EMAIL, BOOK } from '../designs/content.jsx'
 import { services, industry, locations, pricingPage, partnersPage, steps } from '../designs/pages.jsx'
-import { serviceList, clients, scoped, SITE, membershipOffer, WHOP } from './facts.js'
+import { serviceList, clients, scoped, customQuote, SITE, membershipOffer, WHOP } from './facts.js'
 import { Shell, PageHead, Sec, ProductRows, Client, List, Flow, Prices, Faq, Links, JsonLd, Book, Join } from './ui.jsx'
 import { AgentMock, SearchMock } from './Mocks.jsx'
 import Grader from './Grader.jsx'
@@ -15,8 +15,8 @@ const offer = key => {
 }
 const serviceLd = (page, name, area) => {
   const keys = [page.package].flat().filter(Boolean)
-  // Every service is the same flat membership, so a page with no package of its own offers that (2026-11-24)
-  return { '@context': 'https://schema.org', '@type': 'Service', name, serviceType: name, url: `${SITE}${page.path}`, ...(page.description ? { description: page.description } : {}), provider: { '@id': ORG }, ...(area ? { areaServed: area } : {}), offers: keys.length ? keys.map(offer) : membershipOffer }
+  const offers = keys.length ? keys.map(offer) : ['web-design', 'retainers'].includes(page.slug) ? membershipOffer : null
+  return { '@context': 'https://schema.org', '@type': 'Service', name, serviceType: name, url: `${SITE}${page.path}`, ...(page.description ? { description: page.description } : {}), provider: { '@id': ORG }, ...(area ? { areaServed: area } : {}), ...(offers ? { offers } : {}) }
 }
 const faqLd = items => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })
 
@@ -47,9 +47,9 @@ function Related({ path }) {
 }
 
 // The short service pages (/services/ai-agents, /services/seo-aeo): what it is, a picture of it, what we do, Book a call.
-// Both state the flat $500 a month only through their FAQ (PR #5).
+// Each service retains its detail and FAQ. Custom work is scoped before a price is quoted.
 const short = {
-  'ai-agents': { Visual: AgentMock, active: 'agents', band: 'Want An Agent On Your Team?', what: 'What An Agent Can Do', price: 'A flat $500 a month per business, no matter what you need.' },
+  'ai-agents': { Visual: AgentMock, active: 'agents', band: 'Want An Agent On Your Team?', what: 'What An Agent Can Do', price: customQuote },
   'seo-aeo': { Visual: SearchMock, active: 'services', band: 'Want People To Find You?', what: 'What We Do' },
 }
 function ShortPage({ s }) {
@@ -78,8 +78,8 @@ const hubServices = serviceList
 // Hub FAQ: every answer restates facts already published elsewhere on the site (home, service pages, llms.txt).
 const hubFaq = [
   ['What does SparkTech Studios do?', 'We design, build and run websites and get them found on Google and in AI answers. We also build AI agents, AI apps, web apps and startup MVPs.'],
-  ['What does it cost?', 'A flat $500 a month per business, month-to-month, no matter what you need. There is no build fee.'],
-  ['What is included in the $500 a month?', 'The build, maintenance and your updates.'],
+  ['What does it cost?', scoped],
+  ['What is included in the $500 a month?', pricing.site.scope],
   ['How do I start?', 'Book a call from any page, or email us. We reply within two business days. After the call we send a written scope: what we build, what it costs and when. Ownership, access and support are spelled out there.'],
   ['How do I pay?', 'By card through Whop, month to month. You can cancel anytime.' + (WHOP.checkoutReady ? ' Start the membership from this page or the price on the home page, or book a call first.' : '')],
   ['Do you build AI apps and AI agents?', 'Yes. We set up AI agents that answer customers, sort requests and follow up, with a person approving what matters. We also build AI web apps where the AI does the main job.'],
@@ -87,7 +87,7 @@ const hubFaq = [
 ]
 
 export function ServicesHub() {
-  return <Shell title="Website, SEO and AI Agent Services | SparkTech Studios" active="services">
+  return <Shell title="Website, SEO, GEO and AI Agent Services | SparkTech Studios" active="services">
     <JsonLd data={crumbs([['Home', '/'], ['Services', '/services']])} />
     <JsonLd data={faqLd(hubFaq)} />
     <PageHead h1="What We Build" lede="Websites, AI agents, updates and search, plus the apps around them." cta={false} />
@@ -170,16 +170,16 @@ const checkNotes = {
   llms: 'Whether you have an llms.txt file, a plain summary of your business for AI tools.',
 }
 export function GraderPage() {
-  return <Shell title="Free SEO and AEO Checker | SparkTech Studios" active="grader" bandTitle="Want Us To Fix Your Site?">
-    <JsonLd data={crumbs([['Home', '/'], ['SEO and AEO checker', '/grader']])} />
-    <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'SparkTech SEO and AEO Checker', url: `${SITE}/grader`, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }, provider: { '@id': ORG } }} />
-    <PageHead h1="Free SEO And AEO Checker" lede="Enter your address. Get an SEO score for Google, an AEO score for AI answers and a list of fixes, ranked by what matters most. No email needed." cta={false}>
+  return <Shell title="Free SEO and GEO Checker | SparkTech Studios" className="st-grader" active="grader" bandTitle="Want Us To Fix Your Site?">
+    <JsonLd data={crumbs([['Home', '/'], ['SEO and GEO checker', '/grader']])} />
+    <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'SparkTech SEO and GEO Checker', url: `${SITE}/grader`, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }, provider: { '@id': ORG } }} />
+    <PageHead h1="Free SEO And GEO Checker" lede="Enter your website address for two scores and a ranked list of fixes. SEO checks search basics like page titles and mobile setup. GEO checks how easily AI tools can read and cite your site. No email needed." cta={false}>
       <Grader where="page" />
     </PageHead>
     <Sec title="What We Check For Google"><List items={CHECKS.filter(c => c.group === 'seo').map(c => [c.label, checkNotes[c.id]])} /></Sec>
     <Sec title="What We Check For AI Answers"><List items={CHECKS.filter(c => c.group === 'aeo').map(c => [c.label, checkNotes[c.id]])} /></Sec>
     {/* 2026-11-24: from the report to what we do about it */}
-    <Sec title="After The Report"><Links items={[['How we do SEO and AEO', '/services/seo-aeo'], ['Website updates', '/services/retainers'], ['All services', '/services']]} /></Sec>
+    <Sec title="After The Report"><Links items={[['How we do SEO and GEO', '/services/seo-aeo'], ['Website updates', '/services/retainers'], ['All services', '/services']]} /></Sec>
   </Shell>
 }
 
@@ -193,7 +193,7 @@ export function Privacy() {
       <h2>Booking A Call</h2>
       <p>Book a call opens Calendly’s booking window on top of this page, or Calendly’s site in a new tab if the window has not loaded yet. So it opens quickly, each page loads Calendly’s small booking script in the background as it loads; that is an ordinary web request to Calendly. If you book, Calendly collects your name, email, and the time you pick, under <a href="https://calendly.com/privacy" target="_blank" rel="noreferrer">Calendly’s privacy policy</a>, and shares the booking with us. Calendly may set its own cookies inside the booking window.</p>
       <h2>Paying Through Whop</h2>
-      <p>The membership and the Get Found Fix are paid on Whop’s checkout. Whop takes your payment details and email, and the website address you give for the Get Found Fix, under <a href="https://whop.com/privacy/" target="_blank" rel="noreferrer">Whop’s privacy policy</a>, and tells us who paid, so we can start your work. If you use a button that opens Whop, we count the click the same way we count the other buttons; for the Get Found Fix we also note the score range you got (for example 50 to 79), never your site.</p>
+      <p>The membership is paid on Whop’s checkout. Whop takes your payment details and email under <a href="https://whop.com/privacy/" target="_blank" rel="noreferrer">Whop’s privacy policy</a>, and tells us who paid, so we can start your work. If you use a button that opens Whop, we count the click the same way we count the other buttons.</p>
       <h2>The Website Grader</h2>
       <p>When you grade a site, our server fetches that site’s public homepage, its robots.txt and its llms.txt. We don’t keep the address or the result. The full report is shown on the page, and we never ask for your email. If we sent you a link to your own score, the check runs as the page opens, and the address in that link is removed before the visit is counted.</p>
       <h2>What We Do With It</h2>
@@ -216,7 +216,7 @@ export function Terms() {
       <p>This site is run by SparkTech Studios, Inc. By using it you agree to these terms.</p>
       <h2>Using The Site</h2>
       <p>You can browse, read and share links to any page. Please don’t try to break the site, overload it, or use it to send spam or anything unlawful.</p>
-      <h2>The SEO Checker</h2>
+      <h2>The SEO And GEO Checker</h2>
       <p>The checker reads a site’s public homepage and gives a score and a list of suggested fixes. It’s general guidance, not a guarantee of rankings or results. Only check sites you’re allowed to check.</p>
       <h2>Our Work And Words</h2>
       <p>The text, designs and images on this site belong to SparkTech Studios unless they say otherwise. Other companies’ names and marks belong to their owners.</p>
@@ -239,7 +239,7 @@ export function NotFound() {
       <p>It may have moved, or it never existed.</p>
       <div className="actions"><a className="btn" href="/">Back to the studio</a><a className="btn ghost" {...BOOK}>Book a call</a></div>
     </div></section>
-    <Sec title="Try These"><Links items={[['Services', '/#services'], ['Pricing', '/#pricing'], ['SEO and AEO checker', '/grader']]} /></Sec>
+    <Sec title="Try These"><Links items={[['Services', '/#services'], ['Pricing', '/#pricing'], ['SEO and GEO checker', '/grader']]} /></Sec>
   </Shell>
 }
 

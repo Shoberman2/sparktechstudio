@@ -12,8 +12,8 @@ const template = readFileSync(resolve(dist, 'index.html'), 'utf8')
 const site = 'https://www.sparktechstudio.com'
 const routes = [
   { path: '/', ...homeMeta },
-  { path: '/grader', title: 'Free SEO and AEO Checker | SparkTech Studios', description: 'Check your website free. A score out of 100 and a plain-English fix list for speed, mobile, SEO, AI answers and broken links. No email needed.' },
-  { path: '/services', title: 'Website, SEO and AI Agent Services | SparkTech Studios', description: 'Websites, SEO and AEO, AI agents and website updates for small businesses, plus AI apps, web apps and MVPs. A flat $500 a month.' },
+  { path: '/grader', title: 'Free SEO and GEO Checker | SparkTech Studios', description: 'Check your website free. Get SEO and GEO scores and a ranked list of fixes for search and AI answers. No email needed.' },
+  { path: '/services', title: 'Website, SEO, GEO and AI Agent Services | SparkTech Studios', description: 'Websites, SEO and GEO, AI agents and website updates for small businesses, plus AI apps, web apps and MVPs. Website membership and custom project packages.' },
   ...pageRoutes,
 ]
 // No /work pages: the site names no products or companies (Spencer, 2026-11-18). vercel.json sends the old URLs home.

@@ -1,0 +1,259 @@
+@import '@fontsource/geist-sans/latin-400.css';
+@import '@fontsource/geist-sans/latin-600.css';
+@import '@fontsource/geist-sans/latin-800.css';
+
+.st.st-daylight {
+  --sans: 'Geist Sans', ui-sans-serif, system-ui, sans-serif;
+  --ink: #191918;
+  --ink-2: #45453f;
+  --ink-3: #5b5b53;
+  --surface-dim: #f4f4f1;
+  --accent: #ffd15c;
+  --accent-text: #785500;
+  --nav-h: 72px;
+  --gutter: clamp(20px, 5.4vw, 78px);
+  --sec: clamp(76px, 10vw, 144px);
+  line-height: 1.5;
+}
+.st-daylight h1, .st-daylight h2, .st-daylight h3 {
+  font-weight: 800;
+  letter-spacing: -.062em;
+  line-height: .98;
+}
+.st-daylight h1 { font-size: clamp(48px, 7.7vw, 112px); }
+.st-daylight h2 { font-size: clamp(39px, 6.4vw, 92px); }
+.st-daylight h3 { font-size: clamp(25px, 3.1vw, 44px); }
+.st-daylight :focus-visible, .st-daylight .btn:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 4px;
+}
+.st-daylight .btn {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  min-height: 50px;
+}
+.st-daylight .btn:hover { background: #343430; border-color: #343430; box-shadow: none; }
+.st-daylight .btn.ghost { background: transparent; color: var(--ink); }
+.st-daylight .btn.ghost:hover { background: var(--ink); color: #fff; }
+.st-daylight .btn.sm { min-height: 44px; }
+.st-daylight .day-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.st-daylight .day-link:hover { color: var(--accent-text); }
+
+.st-daylight .nav, .st-daylight .nav.solid {
+  background: rgb(255 255 255 / 96%);
+  backdrop-filter: blur(14px);
+}
+.st-daylight .nav-in {
+  max-width: var(--max);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 24px;
+}
+.st-daylight .brand {
+  color: var(--ink);
+  justify-self: start;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.06em;
+}
+.st-daylight .nav-links { margin: 0; gap: clamp(10px, 2vw, 24px); }
+.st-daylight .nav-links a { color: var(--ink); font-weight: 600; }
+.st-daylight .nav-links a[aria-current] { color: var(--accent-text); }
+.st-daylight .nav-in > .btn { justify-self: end; }
+.st-daylight .menu-btn { font-weight: 600; }
+.st-daylight .sheet { background: #fff; }
+
+.st-daylight .day-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  min-height: clamp(610px, 63vw, 790px);
+  text-align: center;
+  overflow: hidden;
+}
+.st-daylight .day-hero img {
+  position: absolute;
+  inset: auto 0 -18vw;
+  width: 100%;
+  opacity: .71;
+  pointer-events: none;
+}
+.st-daylight .day-hero .wrap {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(70px, 8.4vw, 118px) 70px;
+}
+.st-daylight .day-hero h1 {
+  margin-inline: auto;
+  font-size: clamp(70px, 10.65vw, 154px);
+  line-height: .84;
+}
+.st-daylight .day-hero p {
+  max-width: 520px;
+  margin: 34px auto 23px;
+  font-size: clamp(18px, 2.15vw, 25px);
+  line-height: 1.32;
+  color: var(--ink);
+}
+.st-daylight .day-hero .actions { gap: 10px 24px; margin: 0; }
+
+.st-daylight :is(#services, #checker, #pricing, #faq, .day-service-anchor) { scroll-margin-top: var(--nav-h); }
+.st-daylight .day-service-anchor { display: block; }
+.st-daylight .day-services h2, .st-daylight .day-price h2 { text-align: center; }
+.st-daylight .day-choices {
+  width: max-content;
+  max-width: 100%;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  margin: 36px auto 0;
+  background: var(--surface-dim);
+  border-radius: 999px;
+}
+.st-daylight .day-choices a {
+  display: grid;
+  place-items: center;
+  padding-inline: clamp(12px, 3vw, 31px);
+  min-height: 45px;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.st-daylight .day-choices a[aria-current='true'] {
+  background: #fff;
+  box-shadow: 0 1px 2px #0001;
+}
+.st-daylight .day-service-panel {
+  max-width: 1010px;
+  margin: clamp(38px, 5vw, 60px) auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(28px, 8vw, 135px);
+}
+.st-daylight .day-service-panel[hidden] { display: none; }
+.st-daylight .day-service-panel h3 { font-size: clamp(33px, 5vw, 57px); }
+.st-daylight .day-service-panel p, .st-daylight .day-checker p, .st-daylight .day-price-layout > div > p {
+  margin: 18px 0 7px;
+  max-width: 44ch;
+  font-size: 20px;
+}
+.st-daylight .day-service-panel dl, .st-daylight .day-checker dl { display: grid; gap: 22px; }
+.st-daylight .day-service-panel dt { font-size: 20px; font-weight: 600; color: var(--ink); }
+.st-daylight .day-service-panel dt a { text-decoration: underline; text-underline-offset: 4px; }
+
+.st-daylight .path { padding-top: clamp(45px, 7vw, 96px); }
+.st-daylight .path h3, .st-daylight .path p { text-shadow: none; }
+.st-daylight .path h3, html.rv .st-daylight .path-rail li:not(.done) h3 { color: var(--ink); }
+.st-daylight .path-rail li:not(:last-child)::before { background: #d7d7d0; }
+html.rv .st-daylight .path-rail li:not(.done) .rc circle { fill: #fff; stroke: var(--ink-3); }
+
+.st-daylight .day-checker { background: var(--surface-dim); }
+.st-daylight .day-checker .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, .55fr);
+  align-items: center;
+  gap: clamp(35px, 7vw, 92px);
+}
+.st-daylight .day-checker h2 { max-width: 14ch; }
+.st-daylight .day-checker .btn, .st-daylight .day-price-layout .btn { margin-top: 18px; }
+.st-daylight .day-checker dt {
+  color: var(--ink);
+  font-size: clamp(34px, 4vw, 46px);
+  font-weight: 800;
+  letter-spacing: -.07em;
+}
+.st-daylight .day-price-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: clamp(40px, 9vw, 125px);
+  margin: clamp(40px, 6vw, 68px) auto 0;
+  max-width: 970px;
+  align-items: start;
+}
+.st-daylight .day-price-layout .pl { margin-top: 27px; align-items: flex-start; color: var(--ink); }
+.st-daylight .day-price-layout .mc-wrap { width: min(100%, 430px); }
+.st-daylight .day-price-layout .pl-buy { align-items: flex-start; text-align: left; }
+.st-daylight .mc-shadow { background: rgb(0 0 0 / 19%); }
+
+.st-daylight .phead p {
+  font-size: clamp(18px, 2vw, 23px);
+  line-height: 1.35;
+}
+.st-daylight .phead .gr p { font-size: 17px; line-height: 1.5; }
+.st-daylight .gr-form input:not(.gr-hp) { background: var(--surface-dim); color: var(--ink); box-shadow: none; }
+.st-daylight .gr-form input:not(.gr-hp):focus { box-shadow: inset 0 0 0 2px var(--accent-text); }
+.st-daylight .gf, .st-daylight .gr-score, .st-daylight .gr-fixes li {
+  background: var(--surface-dim);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.st-daylight .gf-dot { background: #fff; box-shadow: inset 0 0 0 2px #c6c6bd; }
+.st-daylight .is-active .gf-dot { box-shadow: inset 0 0 0 2px var(--accent-text); animation: none; }
+.st-daylight .is-done .gf-dot { background: var(--accent); box-shadow: none; }
+.st-daylight .is-skip .gf-dot, .st-daylight .gr-meter, .st-daylight .gf-rail::before { background: #deded6; }
+.st-daylight .gf-rail::after, .st-daylight .gr-meter i { background: var(--accent); box-shadow: none; }
+.st-daylight .gs-track { stroke: #deded6; }
+.st-daylight .gs-fill { stroke: #a4750c; filter: none; }
+.st-daylight .gf-note, .st-daylight .gr-part b, .st-daylight .gr .gr-impact.is-high { color: var(--accent-text); }
+.st-daylight .gf-site strong, .st-daylight .is-active .gf-label, .st-daylight .is-done .gf-label,
+.st-daylight .gs-num span, .st-daylight .gr .gr-verdict, .st-daylight .gr-fixes h4, .st-daylight .gr-part strong {
+  color: var(--ink);
+}
+.st-daylight .gr .gr-error { color: #a52c24; }
+
+.st-daylight .faq-item { background: var(--surface-dim); box-shadow: none; }
+.st-daylight .band {
+  padding: var(--sec) var(--gutter);
+  background: var(--ink);
+  color: #fff;
+}
+.st-daylight .band-box { padding: 0; border: 0; border-radius: 0; outline: 0; background: transparent; backdrop-filter: none; }
+.st-daylight .band-box h2, .st-daylight .band-box p, .st-daylight .band-box .btn.ghost { color: #fff; }
+.st-daylight .band-box .btn:not(.ghost) { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+.st-daylight .band-box .btn.ghost { border-color: #fff; }
+.st-daylight .band-box .btn.ghost:hover { background: #fff; color: var(--ink); }
+
+.st-daylight .ft { background: #fff; backdrop-filter: none; }
+.st-daylight .ft-wide { max-width: var(--max); }
+.st-daylight .ft-in { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.st-daylight .ft nav a { min-height: 44px; }
+.st-daylight .ft-legal { justify-content: center; }
+
+@media (max-width: 860px) {
+  .st.st-daylight { --nav-h: 65px; }
+  .st-daylight .nav-in { grid-template-columns: minmax(0, 1fr) auto auto; gap: 7px; }
+  .st-daylight .nav-in .brand { min-height: 44px; font-size: 16px; gap: 5px; }
+  .st-daylight .nav-in .brand img { width: 22px; }
+  .st-daylight .nav-in .brand span { display: inline; }
+  .st-daylight .nav-in > .btn { margin: 0; padding-inline: 12px; }
+  .st-daylight .nav-in .menu-btn { padding-inline: 0; min-width: 44px; justify-content: center; }
+}
+@media (max-width: 750px) {
+  .st-daylight .day-hero { min-height: 610px; }
+  .st-daylight .day-hero .wrap { padding-top: 84px; }
+  .st-daylight .day-hero h1 { font-size: clamp(55px, 13vw, 90px); }
+  .st-daylight .day-hero p { margin: 25px auto 17px; max-width: 30ch; }
+  .st-daylight .day-hero img { bottom: -13%; left: -3%; width: 106%; max-width: none; }
+  .st-daylight .day-service-panel, .st-daylight .day-checker .wrap, .st-daylight .day-price-layout { grid-template-columns: 1fr; }
+  .st-daylight .day-checker dl { grid-template-columns: 1fr 1fr; gap: 17px; }
+  .st-daylight .day-price-layout .mc-wrap { max-width: 390px; }
+  .st-daylight .ft-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 365px) {
+  .st-daylight .nav-in { grid-template-columns: minmax(0, 1fr) auto; }
+  .st-daylight .nav-in > .btn { display: none; }
+  .st-daylight .day-hero h1 { font-size: 47px; }
+  .st-daylight .mc-face { padding-block: 14px; }
+  .st-daylight .mc-name { font-size: 14px; letter-spacing: 0; }
+}

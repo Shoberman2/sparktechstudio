@@ -2,9 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { track } from '@vercel/analytics'
 import { grade, verdict } from '../lib/grade.js'
 import { Book } from './ui.jsx'
-import { FIX_KIT } from './facts.js'
 
-// The free SEO and AEO checker: one field, a live workflow, a score out of 100 and a ranked fix list.
+// The free SEO and GEO checker: one field, a live workflow, a score out of 100 and a ranked fix list.
 // The work happens in api/grade.js, in one call that reads the homepage and runs every check (phone speed is not
 // tested, founder 2026-11-21). The workflow is honest: "Read the homepage" ticks when that call returns, then
 // the search, AI and links stages light up one after another with their real results (how many checks passed),
@@ -164,7 +163,7 @@ export default function Grader({ where = 'page' }) {
           <p className="gr-verdict">{verdict(result.score)}</p>
           <p className="gr-host">{shown}</p>
           <div className="gr-parts">
-            {[['SEO', 'Google search', result.seo], ['AEO', 'AI answers', result.aeo]].map(([k, sub, v]) => <div key={k} className="gr-part">
+            {[['SEO', 'Google search', result.seo], ['GEO', 'AI answers', result.aeo]].map(([k, sub, v]) => <div key={k} className="gr-part">
               <p><strong>{k}</strong><span>{sub}</span><b className="num">{v ?? '–'}</b></p>
               <div className="gr-meter" aria-hidden="true"><i style={{ '--v': (v ?? 0) / 100 }} /></div>
             </div>)}
@@ -175,7 +174,7 @@ export default function Grader({ where = 'page' }) {
       {result.fixes.length > 0 ? <>
         <h3 className="gr-h">What To Fix First</h3>
         <ul className="gr-fixes">{result.fixes.map((f, i) => <li key={f.id} style={{ '--i': i }}>
-          <p className={`gr-impact is-${f.impact.split(' ')[0].toLowerCase()}`}>{f.impact}<span>{f.group === 'aeo' ? 'AEO' : 'SEO'}</span></p>
+          <p className={`gr-impact is-${f.impact.split(' ')[0].toLowerCase()}`}>{f.impact}<span>{f.group === 'aeo' ? 'GEO' : 'SEO'}</span></p>
           <h4>{f.title}</h4>
           <p>{f.fix}</p>
           {f.detail && <p className="gr-detail">{f.detail}</p>}
@@ -188,14 +187,11 @@ export default function Grader({ where = 'page' }) {
       </>}
       {result.skipped.map(s => <p key={s.id} className="gr-skip">{s.title}, so it is left out of the score.</p>)}
 
-      {/* 2026-11-25: the $47 Get Found Fix sits beside Book a call, second, and only when there is something to fix.
-          fix_kit_click sends where it was and the score band, so we can see which scores buy (briefs/get-found-fix.md). */}
       <div className="gr-cta">
         <h3>Want Us To Fix These?</h3>
-        {result.fixes.length > 0 && <p>Or get the fixes ready to paste, with a short video, in 3 business days for {FIX_KIT.price}. It counts toward your first month if you join within 30 days.</p>}
+        <p>Tell us what you need built or maintained. We offer project packages and monthly support.</p>
         <div className="actions">
           <Book from={`grader-${from}`} />
-          {result.fixes.length > 0 && <a className="btn ghost" href={FIX_KIT.checkout} target="_blank" rel="noopener" onClick={() => track('fix_kit_click', { from: `grader-${from}`, score: result.score >= 80 ? '80+' : result.score >= 50 ? '50-79' : 'under-50' })}>Get the fixes for {FIX_KIT.price}</a>}
         </div>
       </div>
 
