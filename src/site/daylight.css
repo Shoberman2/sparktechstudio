@@ -177,7 +177,7 @@
 .st-daylight .path-rail li:not(:last-child)::before { background: #d7d7d0; }
 html.rv .st-daylight .path-rail li:not(.done) .rc circle { fill: #fff; stroke: var(--ink-3); }
 
-.st-daylight .day-price-layout .btn { margin-top: 18px; }
+.st-daylight .day-price-layout > div > .btn { margin-top: 18px; }
 .st-daylight .day-price-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
@@ -186,9 +186,9 @@ html.rv .st-daylight .path-rail li:not(.done) .rc circle { fill: #fff; stroke: v
   max-width: 970px;
   align-items: start;
 }
-.st-daylight .day-price-layout .pl { margin-top: 27px; align-items: flex-start; color: var(--ink); }
+.st-daylight .day-price-layout .pl { max-width: 430px; margin: 27px 0 0; align-items: center; color: var(--ink); }
 .st-daylight .day-price-layout .mc-wrap { width: min(100%, 430px); }
-.st-daylight .day-price-layout .pl-buy { align-items: flex-start; text-align: left; }
+.st-daylight .day-price-layout .pl-buy { margin-top: 26px; }
 .st-daylight .mc-shadow { background: rgb(0 0 0 / 19%); }
 
 .st-daylight .phead p {
@@ -219,21 +219,50 @@ html.rv .st-daylight .path-rail li:not(.done) .rc circle { fill: #fff; stroke: v
 
 .st-daylight .faq-item { background: var(--surface-dim); box-shadow: none; }
 .st-daylight .band {
-  padding: var(--sec) var(--gutter);
-  background: var(--ink);
-  color: #fff;
+  padding: clamp(66px, 8vw, 112px) var(--gutter);
+  background: var(--accent);
+  color: var(--ink);
 }
 .st-daylight .band-box { padding: 0; border: 0; border-radius: 0; outline: 0; background: transparent; backdrop-filter: none; }
-.st-daylight .band-box h2, .st-daylight .band-box p { color: #fff; }
-.st-daylight .band-box .btn:focus-visible { outline-color: var(--accent); }
-.st-daylight .band-box .btn.ghost { background: transparent; border-color: #fff; color: #fff; }
-.st-daylight .band-box .btn.ghost:hover { background: #fff; color: var(--ink); }
+.st-daylight .band-box h2, .st-daylight .band-box p { color: var(--ink); }
+.st-daylight .band-box .actions { margin-top: 28px; }
+.st-daylight .band-box .btn { background: var(--ink); border-color: var(--ink); color: #fff; }
+.st-daylight .band-box .btn.ghost { background: transparent; color: var(--ink); }
+.st-daylight .band-box .btn:hover:not(:disabled) { background: white; border-color: var(--ink); color: var(--ink); }
+.st-daylight .band-box .btn:focus-visible { outline-color: var(--ink); }
 
-.st-daylight .ft { background: #fff; backdrop-filter: none; }
-.st-daylight .ft-wide { max-width: var(--max); }
-.st-daylight .ft-in { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.st-daylight .ft nav a { min-height: 44px; }
-.st-daylight .ft-legal { justify-content: center; }
+.st-daylight .ft { padding: clamp(44px, 5vw, 72px) 0 32px; background: #fff; backdrop-filter: none; }
+.st-daylight .ft-wide { max-width: 820px; }
+.st-daylight .ft-in { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px clamp(16px, 3vw, 40px); }
+.st-daylight .ft nav { gap: 0; }
+.st-daylight .ft nav h2 { color: var(--ink); font-weight: 700; margin-bottom: 10px; }
+.st-daylight .ft nav a { display: flex; min-height: 34px; padding: 4px 0; width: fit-content; }
+.st-daylight .ft nav a:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 4px; }
+.st-daylight .ft-legal { margin-top: 36px; justify-content: center; }
+@media (pointer: coarse), (max-width: 750px) {
+  .st-daylight .ft nav a { min-height: 44px; }
+}
+
+.st-daylight .service-article { max-width: 700px; padding-block: clamp(48px, 6vw, 88px); }
+.service-article header h1 { font-size: clamp(40px, 5.2vw, 68px); line-height: 1.04; letter-spacing: -.05em; text-wrap: balance; }
+.service-article header p { margin-top: 22px; font-size: clamp(20px, 2vw, 24px); line-height: 1.5; }
+.service-article header .btn, .service-article .day-link { margin-top: 20px; }
+.service-article .article-example { margin-top: 34px; }
+.service-article .mk { box-shadow: none; }
+.service-article > :is(section, nav) { margin-top: clamp(44px, 5vw, 64px); }
+.service-article :is(section, nav) h2 { font-size: clamp(30px, 3vw, 40px); line-height: 1.1; margin-bottom: 22px; }
+.service-article .article-point + .article-point { margin-top: 26px; }
+.service-article .article-point h3 { font-size: clamp(22px, 2vw, 25px); line-height: 1.2; letter-spacing: -.025em; margin-bottom: 7px; }
+.service-article .article-point p, .service-article section > p { font-size: clamp(18px, 1.6vw, 20px); line-height: 1.65; }
+.st-daylight .service-article .flow { grid-template-columns: 1fr; gap: 22px; max-width: none; }
+.st-daylight .service-article .flow::before { top: 10px; bottom: 10px; left: 7px; right: auto; width: 2px; height: auto; }
+.st-daylight .service-article .flow li { padding: 0 0 0 36px; text-align: left; }
+.st-daylight .service-article .flow li::before { position: absolute; left: 0; top: 4px; margin: 0; }
+.st-daylight .service-article .flow h3 { font-size: 21px; line-height: 1.2; }
+.st-daylight .service-article .flow p { font-size: 18px; margin-top: 4px; }
+.st-daylight .service-article .links { justify-content: flex-start; gap: 0 24px; }
+.st-daylight .service-article .links a { text-decoration: underline; text-underline-offset: 5px; font-size: 17px; }
+.st-daylight .service-article nav h2 { margin-bottom: 10px; }
 
 @media (max-width: 860px) {
   .st.st-daylight { --nav-h: 65px; }
@@ -251,7 +280,7 @@ html.rv .st-daylight .path-rail li:not(.done) .rc circle { fill: #fff; stroke: v
   .st-daylight .day-hero p { margin: 25px auto 17px; max-width: 30ch; }
   .st-daylight .day-hero img { top: 78%; bottom: auto; transform: translateY(-50%); left: -3%; width: 106%; max-width: none; }
   .st-daylight .day-price-layout { grid-template-columns: 1fr; }
-  .st-daylight .day-price-layout .mc-wrap { max-width: 390px; }
+  .st-daylight .day-price-layout .pl { max-width: 390px; margin-inline: auto; }
   .st-daylight .ft-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 385px) {

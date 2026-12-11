@@ -103,7 +103,7 @@ export function PlanCard() {
         </div>
       </div>
     </div>
-    {WHOP.checkoutReady && <div className="pl-buy"><Join from="price-card" /><p>Month to month through Whop. Cancel anytime.</p></div>}
-    <p className="sr">Website membership, {pricing.site.price} a month. {pricing.site.scope}</p>
+    {WHOP.checkoutReady && <div className="pl-buy"><Join from="price-card" /></div>}
+    <p className="sr">{pricing.site.scope}</p>
   </div>
 }

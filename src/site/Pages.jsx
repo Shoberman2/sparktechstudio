@@ -1,6 +1,6 @@
 import { workSlugs, pricing, EMAIL, BOOK } from '../designs/content.jsx'
 import { services, industry, locations, pricingPage, partnersPage, steps } from '../designs/pages.jsx'
-import { serviceList, clients, scoped, customQuote, SITE, membershipOffer, WHOP } from './facts.js'
+import { serviceList, siteOwnership, clients, scoped, customQuote, SITE, membershipOffer, WHOP } from './facts.js'
 import { Shell, PageHead, Sec, ProductRows, Client, List, Flow, Prices, Faq, Links, JsonLd, Book, Join } from './ui.jsx'
 import { AgentMock, SearchMock } from './Mocks.jsx'
 import Grader from './Grader.jsx'
@@ -24,18 +24,37 @@ const allServices = serviceList.map(s => [s.nav, s.line, s.path])
 
 export function ServicePage({ slug }) {
   const s = services.find(x => x.slug === slug)
-  if (slug === 'ai-agents' || slug === 'seo-aeo') return <ShortPage s={s} />
+  const detail = short[slug]
+  const Visual = detail?.Visual
   const keys = [s.package].flat().filter(Boolean)
-  return <Shell title={s.title} active="services">
+  return <Shell title={s.title} active={detail?.active ?? 'services'} bandTitle={detail?.band}>
     <JsonLd data={serviceLd(s, s.name)} />
     <JsonLd data={crumbs([['Home', '/'], ['Services', '/services'], [s.nav, s.path]])} />
     <JsonLd data={faqLd(s.faq)} />
-    <PageHead h1={s.h1} lede={s.lede} />
-    {s.points && <Sec title="What You Get"><List items={s.points} /></Sec>}
-    {keys.length > 0 && <Sec title="Pricing"><Prices keys={keys} /></Sec>}
-    <Sec title="How It Works"><Flow steps={steps} label="How a project runs" /></Sec>
-    <Sec title="Questions"><Faq items={s.faq} /></Sec>
-    <Related path={s.path} />
+    <article className="wrap service-article" aria-labelledby="article-title">
+      <header>
+        <h1 id="article-title">{s.h1}</h1>
+        <p>{s.lede}</p>
+        {!detail && <Book />}
+      </header>
+      {Visual && <div className="article-example"><Visual /></div>}
+      <section>
+        <h2>{detail?.what ?? 'What you get'}</h2>
+        {s.points.map(([heading, text]) => <div className="article-point" key={heading}>
+          <h3>{heading}</h3>
+          <p>{text}</p>
+        </div>)}
+        {slug === 'seo-aeo' && <a className="day-link" href="/grader">Check my website</a>}
+      </section>
+      {keys.length > 0 && <section><h2>Pricing</h2><Prices keys={keys} /></section>}
+      <section>
+        <h2>{s.how ? 'How we work' : 'How it works'}</h2>
+        {s.how ? <p>{s.how}</p> : <Flow steps={steps} label="How a project runs" />}
+      </section>
+      {detail?.price && <section><h2>Pricing</h2><p>{detail.price}</p></section>}
+      <section><h2>Questions</h2><Faq items={s.faq} /></section>
+      <Related path={s.path} />
+    </article>
   </Shell>
 }
 
@@ -43,32 +62,15 @@ export function ServicePage({ slug }) {
 // Website updates and Monthly care share a page, so each page is listed once.
 function Related({ path }) {
   const others = serviceList.filter((x, i, all) => x.path !== path && all.findIndex(y => y.path === x.path) === i)
-  return <Sec title="More Services"><Links items={others.map(x => [x.nav, x.path])} /></Sec>
+  return <nav aria-label="Related services"><h2>More services</h2><Links items={others.map(x => [x.nav, x.path])} /></nav>
 }
 
 // The short service pages (/services/ai-agents, /services/seo-aeo): what it is, a picture of it, what we do, Book a call.
 // Each service retains its detail and FAQ. Custom work is scoped before a price is quoted.
 const short = {
-  'ai-agents': { Visual: AgentMock, active: 'agents', band: 'Want An Agent On Your Team?', what: 'What An Agent Can Do', price: customQuote },
-  'seo-aeo': { Visual: SearchMock, active: 'services', band: 'Want People To Find You?', what: 'What We Do' },
+  'ai-agents': { Visual: AgentMock, active: 'agents', band: 'Want An Agent On Your Team?', what: 'What an agent can do', price: customQuote },
+  'seo-aeo': { Visual: SearchMock, active: 'services', band: 'Want People To Find You?', what: 'How we improve your visibility' },
 }
-function ShortPage({ s }) {
-  const x = short[s.slug]
-  return <Shell title={s.title} active={x.active} bandTitle={x.band}>
-    <JsonLd data={serviceLd(s, s.name)} />
-    <JsonLd data={crumbs([['Home', '/'], ['Services', '/services'], [s.nav, s.path]])} />
-    {s.faq && <JsonLd data={faqLd(s.faq)} />}
-    <PageHead h1={s.h1} lede={s.lede} cta={false} />
-    <section className="sec mk-sec"><div className="wrap mk-solo reveal"><x.Visual /></div></section>
-    <Sec title={x.what}><ul className="trio">{s.points.map(([h, p]) => <li key={h} className="reveal"><h3>{h}</h3><p>{p}</p></li>)}</ul></Sec>
-    {s.how && <Sec title="How We Work"><p className="say reveal">{s.how}</p></Sec>}
-    {!s.how && <Sec title="How It Works"><Flow steps={steps} label="How a project runs" /></Sec>}
-    {x.price && <Sec title="Pricing"><p className="say reveal">{x.price}</p></Sec>}
-    {s.faq && <Sec title="Questions"><Faq items={s.faq} /></Sec>}
-    <Related path={s.path} />
-  </Shell>
-}
-
 // One short paragraph per service on the hub, taken from that service page's own lede (and its "how", where it has one).
 // Website updates and Monthly care share a page, so each page appears once.
 const hubServices = serviceList
@@ -80,8 +82,9 @@ const hubFaq = [
   ['What does SparkTech Studios do?', 'We design, build and run websites and get them found on Google and in AI answers. We also build AI agents, AI apps, web apps and startup MVPs.'],
   ['What does it cost?', scoped],
   ['What is included in the $500 a month?', pricing.site.scope],
-  ['How do I start?', 'Book a call from any page, or email us. We reply within two business days. After the call we send a written scope: what we build, what it costs and when. Ownership, access and support are spelled out there.'],
-  ['How do I pay?', 'By card through Whop, month to month. You can cancel anytime.' + (WHOP.checkoutReady ? ' Start the membership from this page or the price on the home page, or book a call first.' : '')],
+  ['How do I start?', 'Book a call from any page, or email us. We reply within two business days. After the call we send a written scope: what we build, what it costs and when. Access and support are included in the scope.'],
+  siteOwnership,
+  ['How do I pay?', 'By card through Whop.'],
   ['Do you build AI apps and AI agents?', 'Yes. We set up AI agents that answer customers, sort requests and follow up, with a person approving what matters. We also build AI web apps where the AI does the main job.'],
   ['Do you promise first place on Google?', 'No. We fix what holds a site back, write pages that answer real questions and make your facts easy to cite. No rankings are promised.'],
 ]
