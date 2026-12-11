@@ -7,7 +7,7 @@ import './site.css'
 
 // Shared pieces for every page of Direction A (Spark Cloud). One button, one nav, one footer, one closing band.
 // Services and Pricing are sections of the home page (the wheel and the subscription), not pages of their own
-const LINKS = [['services', '/#services', 'Services'], ['pricing', '/#pricing', 'Pricing'], ['grader', '/grader', 'SEO checker']]
+const LINKS = [['services', '/#services', 'Services'], ['pricing', '/#pricing', 'Pricing'], ['grader', '/grader', 'SEO and GEO checker']]
 
 // `from` names where the button sits, so analytics can tell which Book a call gets used
 // data-from also tells src/lib/booking.js where a finished booking started (call_booked)
@@ -69,7 +69,7 @@ function Footer() {
   return <footer className="ft">
     <div className="ft-wide ft-in reveal">
       <nav aria-label="Services"><h2>Services</h2><a href="/services">All services</a>{PAGES.map(s => <a key={s.path} href={s.path}>{s.nav}</a>)}</nav>
-      <nav aria-label="Studio"><h2>Studio</h2><a href="/">Home</a><a href="/#pricing">Pricing</a><a href="/systems">System</a><a href="/grader">SEO checker</a><a href="/partners">Partners</a></nav>
+      <nav aria-label="Studio"><h2>Studio</h2><a href="/">Home</a><a href="/#pricing">Pricing</a><a href="/systems">System</a><a href="/grader">SEO and GEO checker</a><a href="/partners">Partners</a></nav>
       <nav aria-label="Contact"><h2>Contact</h2><a {...BOOK} data-from="footer-links" onClick={() => track('book_call', { from: 'footer-links' })}>Book a call</a><a href={`mailto:${EMAIL}`}>Email us</a>{SOCIALS.filter(x => x.url).map(x => <a key={x.name} href={x.url} target="_blank" rel="noreferrer me">{x.name}</a>)}</nav>
       <nav aria-label="Legal"><h2>Legal</h2><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/sitemap.xml">Sitemap</a></nav>
     </div>

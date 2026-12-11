@@ -16,7 +16,7 @@ const Tick = () => <svg className="fx-tick" viewBox="0 0 24 24" aria-hidden="tru
 
 const items = [
   { id: 'seo', name: 'SEO', claim: 'Number One On Google.', img: '/home/fx/seo.jpg', alt: "Google on an iPhone: the search \"bakery near me\" shows Maple & Rye Bakery, an example business, as the first result." },
-  { id: 'aeo', name: 'AEO', claim: 'Get Mentioned In AI Chats.', img: '/home/fx/aeo.jpg', alt: "ChatGPT on an iPhone naming Maple & Rye Bakery, an example business, as the place to get sourdough, with its site as the source." },
+  { id: 'aeo', name: 'GEO', claim: 'Get Mentioned In AI Chats.', img: '/home/fx/aeo.jpg', alt: "ChatGPT on an iPhone naming Maple & Rye Bakery, an example business, as the place to get sourdough, with its site as the source." },
   { id: 'design', name: 'Modern Design', claim: 'A Site That Looks World Class.', img: '/home/fx/design.jpg', alt: "An example bakery's dated website in an old browser window, beside its new site on a MacBook and an iPhone." },
   { id: 'build', name: 'We Build It', claim: 'From A Call To A Live Site.', img: '/home/fx/build.jpg', alt: "The example bakery's site in a code editor on a MacBook, the terminal showing it live in production, and the finished site on an iPhone." },
   { id: 'maintain', name: 'We Maintain It', claim: 'It Breaks. We Fix It.', img: '/home/fx/maintain.jpg', alt: "One iPhone shows the bakery's order page down with a server error. The iPhone in front shows it working again, with a message that it is fixed." },

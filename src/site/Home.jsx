@@ -18,15 +18,15 @@ import { membershipOffer, WHOP } from './facts.js'
 const faq = [
   ['What does SparkTech Studios do?', 'We design and build websites, keep them running, and help them get found on Google and in AI answers. We also build AI agents, apps and startups.'],
   ['How does a project start?', 'You book a call. We send a written scope with what we’ll build, what it costs and when. Then we build it and launch it.'],
-  ['What does it cost?', 'A flat $500 a month per business, no matter what you need: a website, SEO and AEO, an AI agent or an app. It covers the build, maintenance and your updates, with no build fee.'],
+  ['What does it cost?', 'A flat $500 a month per business, no matter what you need: a website, SEO and GEO, an AI agent or an app. It covers the build, maintenance and your updates, with no build fee.'],
   ['How fast can my site be live?', 'Days, not months. The dates go in the written scope.'],
   ['How do I pay?', 'By card through Whop, month to month. You can cancel anytime.' + (WHOP.checkoutReady ? ' Start the membership from the price above, or book a call first.' : '')],
-  ['What are SEO and AEO?', 'SEO helps people find you on Google. AEO helps AI tools like ChatGPT and Perplexity name you in their answers.'],
+  ['What are SEO and GEO?', 'SEO stands for search engine optimization. It helps people find your site in search results. GEO stands for generative engine optimization. It helps tools like ChatGPT and Perplexity understand and cite your site in their answers.'],
   ['Who owns the site?', 'Ownership, access and support are spelled out in the written scope before any work starts.'],
 ]
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
 // The plan on the card, for search engines and AI answers
-const planLd = { '@context': 'https://schema.org', '@type': 'Service', name: 'SparkTech Studios Website Membership', serviceType: 'Websites, SEO and AEO, AI agents and apps', url: 'https://www.sparktechstudio.com/#pricing', provider: { '@id': 'https://www.sparktechstudio.com/#org' }, description: 'A flat $500 a month per business for any SparkTech service: build, maintenance and updates. No build fee.', offers: membershipOffer }
+const planLd = { '@context': 'https://schema.org', '@type': 'Service', name: 'SparkTech Studios Website Membership', serviceType: 'Websites, SEO and GEO, AI agents and apps', url: 'https://www.sparktechstudio.com/#pricing', provider: { '@id': 'https://www.sparktechstudio.com/#org' }, description: 'A flat $500 a month per business for any SparkTech service: build, maintenance and updates. No build fee.', offers: membershipOffer }
 
 export default function Home() {
   // Arriving from another page at /#services or /#pricing: the wheel only gets its full height once scripts run,

@@ -45,12 +45,12 @@ export const services = [
   },
   {
     ...line('seo-aeo'),
-    title: 'SEO and AEO Services | SparkTech Studios',
-    description: 'SEO and AEO for businesses. We help your site show up on Google and get named in AI answers like ChatGPT and Perplexity. Book a call.',
-    name: 'SEO and AEO',
+    title: 'SEO and GEO Services | SparkTech Studios',
+    description: 'SEO and GEO for businesses. We help your site show up on Google and get named in AI answers like ChatGPT and Perplexity. Book a call.',
+    name: 'SEO and GEO',
     h1: 'Get Found On Google And In AI Answers',
     // What it is, in plain lines. No price is published for this service, and no rankings are promised.
-    lede: 'SEO gets your site found on Google. AEO gets your business named when people ask AI tools like ChatGPT and Perplexity. Both start with a site that says clearly what you do.',
+    lede: 'SEO helps people find your site in Google search results. GEO helps AI tools like ChatGPT and Perplexity understand and cite your site. Both start with a site that says clearly what you do.',
     points: [
       ['Fix the basics', 'Fast pages, clear titles and a sitemap Google can read.'],
       ['Answer real questions', 'Pages that answer what your customers ask, in plain words.'],
@@ -170,10 +170,10 @@ const faqs = {
     ownership,
   ],
 }
-// SEO and AEO questions (2026-11-21): plain answers, no promised rankings. Price is the flat $500 a month (PR #5).
+// SEO and GEO questions (2026-11-21): plain answers, no promised rankings. Price is the flat $500 a month (PR #5).
 faqs['seo-aeo'] = [
-  ['What is AEO?', 'Answer engine optimization. It helps AI tools like ChatGPT, Perplexity and Google’s AI answers find your business and name it when people ask.'],
-  ['How is it different from SEO?', 'SEO helps you rank in Google’s results. AEO helps you get named inside AI answers. Both start with a fast site that says clearly what you do.'],
+  ['What is GEO?', 'Generative engine optimization. It makes your site easier for tools like ChatGPT, Perplexity and Google’s AI features to understand and cite when people ask questions.'],
+  ['How is it different from SEO?', 'SEO, or search engine optimization, helps people find your site in search results. GEO helps AI tools understand your site and cite it in their answers. Both start with a fast site that says clearly what you do.'],
   ['Do you promise first place on Google?', 'No one honest can. We fix what holds a site back, write pages that answer real questions and make your facts easy to cite.'],
   ['What does it cost?', 'A flat $500 a month per business, no matter what you need.'],
   ['Can I check my site first?', 'Yes. Our free checker scores your site out of 100 and lists what to fix first, at sparktechstudio.com/grader.'],
