@@ -4,6 +4,7 @@
   --ink-3: #5b5b53;
   --surface-dim: #f4f4f1;
   --accent: #ffd15c;
+  --accent-hover: #f4bf38;
   --accent-text: #785500;
   --nav-h: 72px;
   --gutter: clamp(20px, 5.4vw, 78px);
@@ -23,16 +24,41 @@
   outline-offset: 4px;
 }
 .st-daylight .btn {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink);
   font-weight: 600;
-  min-height: 50px;
+  letter-spacing: 0;
+  min-height: 52px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  box-shadow: none;
 }
-.st-daylight .btn:hover { background: #343430; border-color: #343430; box-shadow: none; }
-.st-daylight .btn.ghost { background: transparent; color: var(--ink); }
-.st-daylight .btn.ghost:hover { background: var(--ink); color: #fff; }
-.st-daylight .btn.sm { min-height: 44px; }
+.st-daylight .btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  box-shadow: none;
+}
+.st-daylight .btn:disabled {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: none;
+  cursor: default;
+  opacity: .55;
+  transform: none;
+}
+.st-daylight .btn.ghost {
+  background: var(--bg);
+  border-color: var(--ink-3);
+  color: var(--ink);
+}
+.st-daylight .btn.ghost:hover {
+  background: var(--surface-dim);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.st-daylight .btn.sm { min-height: 44px; padding: 10px 18px; }
+.st-daylight .btn.lg { min-height: 56px; padding: 16px 28px; font-size: 16px; }
 .st-daylight .day-link {
   display: inline-flex;
   align-items: center;
@@ -101,7 +127,7 @@
   line-height: 1.32;
   color: var(--ink);
 }
-.st-daylight .day-hero .actions { gap: 10px 24px; margin: 0; }
+.st-daylight .day-hero .actions { margin: 0; }
 
 .st-daylight :is(#services, #checker, #pricing, #faq, .day-service-anchor) { scroll-margin-top: var(--nav-h); }
 .st-daylight .day-service-anchor { display: block; }
@@ -214,9 +240,9 @@ html.rv .st-daylight .path-rail li:not(.done) .rc circle { fill: #fff; stroke: v
   color: #fff;
 }
 .st-daylight .band-box { padding: 0; border: 0; border-radius: 0; outline: 0; background: transparent; backdrop-filter: none; }
-.st-daylight .band-box h2, .st-daylight .band-box p, .st-daylight .band-box .btn.ghost { color: #fff; }
-.st-daylight .band-box .btn:not(.ghost) { background: var(--accent); color: var(--ink); border-color: var(--accent); }
-.st-daylight .band-box .btn.ghost { border-color: #fff; }
+.st-daylight .band-box h2, .st-daylight .band-box p { color: #fff; }
+.st-daylight .band-box .btn:focus-visible { outline-color: var(--accent); }
+.st-daylight .band-box .btn.ghost { background: transparent; border-color: #fff; color: #fff; }
 .st-daylight .band-box .btn.ghost:hover { background: #fff; color: var(--ink); }
 
 .st-daylight .ft { background: #fff; backdrop-filter: none; }
@@ -251,4 +277,7 @@ html.rv .st-daylight .path-rail li:not(.done) .rc circle { fill: #fff; stroke: v
   .st-daylight .day-hero h1 { font-size: 47px; }
   .st-daylight .mc-face { padding-block: 14px; }
   .st-daylight .mc-name { font-size: 14px; letter-spacing: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-daylight .btn:hover { transform: none; }
 }
