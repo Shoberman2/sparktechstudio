@@ -44,7 +44,7 @@ export default function Home() {
         <div className="wrap">
           <h1>We Build<br />What’s Next.</h1>
           <p>Websites, apps and AI agents from a studio that builds them and keeps them running.</p>
-          <div className="actions"><Book from="hero" /><a className="day-link" href="#services">Explore services</a></div>
+          <div className="actions"><Book from="hero" /><a className="btn ghost" href="#services">Explore services</a></div>
         </div>
       </section>
 

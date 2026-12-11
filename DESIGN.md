@@ -6,6 +6,8 @@ Spencer chose Daylight after comparing a white and gold direction with a dark op
 
 The How It Works rail and the interactive membership card carry forward. A three-choice service selector replaces the pinned reel. Its fragment links cover all existing service anchors, including the legacy `#aeo` link. The site explains SEO and GEO and distinguishes the $500/month Website Membership from a separately scoped custom package. The valley, reel and old scenes are kept in source for reference. Public pages contain no client names, case studies or project screens.
 
+Primary buttons use the spark's flat gold with ink labels. Secondary buttons have a fine outline and a quiet hover fill. Both use the same pill shape, 16px labels and visible keyboard focus. The dark closing band uses a white outline for its secondary action.
+
 ## The ground is a valley you fly (2026-11-25)
 
 Spencer compared three live backgrounds and picked this one, asking for "an even higher level design", "intricately detailed" and "I really want to showcase what I'm capable of".
