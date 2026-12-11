@@ -42,28 +42,14 @@ export default function Home() {
           <img src="/brand/spark-cloud.webp" alt="" width="2400" height="1400" fetchPriority="high" />
         </picture>
         <div className="wrap">
-          <h1>We Build<br />What’s Next.</h1>
-          <p>Websites, apps and AI agents from a studio that builds them and keeps them running.</p>
+          <h1>We Build Websites,<br /> Apps &amp; AI Agents.</h1>
+          <p>We keep your site up to date and help customers find you on Google and in AI search.</p>
           <div className="actions"><Book from="hero" /><a className="btn ghost" href="#services">Explore services</a></div>
         </div>
       </section>
 
-      <Path />
       <ServiceSelector />
-
-      <section className="sec day-checker" id="checker" aria-labelledby="checker-title">
-        <div className="wrap">
-          <div>
-            <h2 id="checker-title">How Easy Are You To Find?</h2>
-            <p>Get a free SEO and GEO score with a list of fixes. No email needed.</p>
-            <a className="btn" href="/grader">Check my website</a>
-          </div>
-          <dl>
-            <div><dt>SEO</dt><dd>Help people find your site in search.</dd></div>
-            <div><dt>GEO</dt><dd>Help AI tools read and cite your site.</dd></div>
-          </dl>
-        </div>
-      </section>
+      <Path />
 
       <section className="sec day-price" id="pricing" aria-labelledby="price-title">
         <div className="wrap">
