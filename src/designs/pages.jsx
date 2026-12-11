@@ -2,7 +2,7 @@
 // URLs and keywords come from the plan's SEO table. Every service page names two case studies from content.jsx.
 // No clients, testimonials or numbers are invented here. Pages that still need proof we don't have yet are noindex.
 
-import { serviceList } from '../site/facts.js'
+import { customQuote, serviceList } from '../site/facts.js'
 
 // How every project runs, from the 2026-10-15 offer pass. Terms beyond this are set in the written scope.
 export const process = [
@@ -135,19 +135,19 @@ const scoped = 'It’s dated in the written scope after the call, because the ti
 const ownership = ['Who owns the code?', 'Ownership, access and support are spelled out in the written scope, before any work starts.']
 const faqs = {
   'ai-app-development': [
-    ['What does an AI app cost?', 'A flat $500 a month per business, no matter what you need.'],
+    ['What does an AI app cost?', customQuote],
     ['How long does it take?', scoped],
     ['What do you build it on?', `We pick the AI model that fits the job, and we can switch it later without starting over.`],
     ownership,
   ],
   'ai-agents': [
-    ['What does an AI agent cost?', 'A flat $500 a month per business, no matter what you need.'],
+    ['What does an AI agent cost?', customQuote],
     ['How long does it take?', scoped],
     ['What do you build it on?', `The AI model that fits the job, connected to the tools you already use.`],
     ownership,
   ],
   'web-app-development': [
-    ['What does a web app cost?', 'A flat $500 a month per business, no matter what you need.'],
+    ['What does a web app cost?', customQuote],
     ['How long does it take?', scoped],
     ['What do you build it on?', `Next.js and React, a stack your next hire already knows.`],
     ownership,
@@ -159,7 +159,7 @@ const faqs = {
     ownership,
   ],
   'startup-mvp': [
-    ['What does an MVP cost?', 'A flat $500 a month per business, no matter what you need.'],
+    ['What does an MVP cost?', customQuote],
     ['How long does it take?', scoped],
     ['What do you build it on?', `Real code on a real stack, so version two builds on version one.`],
     ownership,
@@ -170,12 +170,12 @@ const faqs = {
     ownership,
   ],
 }
-// SEO and GEO questions (2026-11-21): plain answers, no promised rankings. Price is the flat $500 a month (PR #5).
+// SEO and GEO questions: plain answers, no promised rankings.
 faqs['seo-aeo'] = [
   ['What is GEO?', 'Generative engine optimization. It makes your site easier for tools like ChatGPT, Perplexity and Google’s AI features to understand and cite when people ask questions.'],
   ['How is it different from SEO?', 'SEO, or search engine optimization, helps people find your site in search results. GEO helps AI tools understand your site and cite it in their answers. Both start with a fast site that says clearly what you do.'],
   ['Do you promise first place on Google?', 'No one honest can. We fix what holds a site back, write pages that answer real questions and make your facts easy to cite.'],
-  ['What does it cost?', 'A flat $500 a month per business, no matter what you need.'],
+  ['What does it cost?', customQuote],
   ['Can I check my site first?', 'Yes. Our free checker scores your site out of 100 and lists what to fix first, at sparktechstudio.com/grader.'],
 ]
 for (const s of services) s.faq = faqs[s.slug]
@@ -230,7 +230,7 @@ export const locations = [
 export const pricingPage = {
   path: '/pricing',
   title: 'Pricing | SparkTech Studios',
-  description: 'SparkTech services are a flat $500 a month per business, no matter what.',
+  description: 'The $500 monthly website membership and custom project packages from SparkTech Studios.',
   // Final numbers pending Spencer's confirmation, so the page stays noindex
   noindex: true,
 }
@@ -261,7 +261,7 @@ export const partnersPage = {
 // Used by the prerender (the <title> crawlers read) and by Home.jsx (the tab title after the page loads).
 export const homeMeta = {
   title: 'SparkTech Studios | Small Business Websites, $500 a Month',
-  description: 'We design, build and run small business websites for $500 a month and get them found on Google and in AI answers like ChatGPT.',
+  description: 'Websites, apps and AI agents from SparkTech Studios. Get the $500 monthly website membership, a free SEO and GEO check, or a custom quote.',
 }
 
 export const pageRoutes = [

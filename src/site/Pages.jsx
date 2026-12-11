@@ -1,6 +1,6 @@
 import { workSlugs, pricing, EMAIL, BOOK } from '../designs/content.jsx'
 import { services, industry, locations, pricingPage, partnersPage, steps } from '../designs/pages.jsx'
-import { serviceList, clients, scoped, SITE, membershipOffer, WHOP } from './facts.js'
+import { serviceList, clients, scoped, customQuote, SITE, membershipOffer, WHOP } from './facts.js'
 import { Shell, PageHead, Sec, ProductRows, Client, List, Flow, Prices, Faq, Links, JsonLd, Book, Join } from './ui.jsx'
 import { AgentMock, SearchMock } from './Mocks.jsx'
 import Grader from './Grader.jsx'
@@ -15,8 +15,8 @@ const offer = key => {
 }
 const serviceLd = (page, name, area) => {
   const keys = [page.package].flat().filter(Boolean)
-  // Every service is the same flat membership, so a page with no package of its own offers that (2026-11-24)
-  return { '@context': 'https://schema.org', '@type': 'Service', name, serviceType: name, url: `${SITE}${page.path}`, ...(page.description ? { description: page.description } : {}), provider: { '@id': ORG }, ...(area ? { areaServed: area } : {}), offers: keys.length ? keys.map(offer) : membershipOffer }
+  const offers = keys.length ? keys.map(offer) : ['web-design', 'retainers'].includes(page.slug) ? membershipOffer : null
+  return { '@context': 'https://schema.org', '@type': 'Service', name, serviceType: name, url: `${SITE}${page.path}`, ...(page.description ? { description: page.description } : {}), provider: { '@id': ORG }, ...(area ? { areaServed: area } : {}), ...(offers ? { offers } : {}) }
 }
 const faqLd = items => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })
 
@@ -47,9 +47,9 @@ function Related({ path }) {
 }
 
 // The short service pages (/services/ai-agents, /services/seo-aeo): what it is, a picture of it, what we do, Book a call.
-// Both state the flat $500 a month only through their FAQ (PR #5).
+// Each service retains its detail and FAQ. Custom work is scoped before a price is quoted.
 const short = {
-  'ai-agents': { Visual: AgentMock, active: 'agents', band: 'Want An Agent On Your Team?', what: 'What An Agent Can Do', price: 'A flat $500 a month per business, no matter what you need.' },
+  'ai-agents': { Visual: AgentMock, active: 'agents', band: 'Want An Agent On Your Team?', what: 'What An Agent Can Do', price: customQuote },
   'seo-aeo': { Visual: SearchMock, active: 'services', band: 'Want People To Find You?', what: 'What We Do' },
 }
 function ShortPage({ s }) {
@@ -78,8 +78,8 @@ const hubServices = serviceList
 // Hub FAQ: every answer restates facts already published elsewhere on the site (home, service pages, llms.txt).
 const hubFaq = [
   ['What does SparkTech Studios do?', 'We design, build and run websites and get them found on Google and in AI answers. We also build AI agents, AI apps, web apps and startup MVPs.'],
-  ['What does it cost?', 'A flat $500 a month per business, month-to-month, no matter what you need. There is no build fee.'],
-  ['What is included in the $500 a month?', 'The build, maintenance and your updates.'],
+  ['What does it cost?', scoped],
+  ['What is included in the $500 a month?', pricing.site.scope],
   ['How do I start?', 'Book a call from any page, or email us. We reply within two business days. After the call we send a written scope: what we build, what it costs and when. Ownership, access and support are spelled out there.'],
   ['How do I pay?', 'By card through Whop, month to month. You can cancel anytime.' + (WHOP.checkoutReady ? ' Start the membership from this page or the price on the home page, or book a call first.' : '')],
   ['Do you build AI apps and AI agents?', 'Yes. We set up AI agents that answer customers, sort requests and follow up, with a person approving what matters. We also build AI web apps where the AI does the main job.'],
@@ -170,7 +170,7 @@ const checkNotes = {
   llms: 'Whether you have an llms.txt file, a plain summary of your business for AI tools.',
 }
 export function GraderPage() {
-  return <Shell title="Free SEO and GEO Checker | SparkTech Studios" active="grader" bandTitle="Want Us To Fix Your Site?">
+  return <Shell title="Free SEO and GEO Checker | SparkTech Studios" className="st-grader" active="grader" bandTitle="Want Us To Fix Your Site?">
     <JsonLd data={crumbs([['Home', '/'], ['SEO and GEO checker', '/grader']])} />
     <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'SparkTech SEO and GEO Checker', url: `${SITE}/grader`, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }, provider: { '@id': ORG } }} />
     <PageHead h1="Free SEO And GEO Checker" lede="Enter your website address for two scores and a ranked list of fixes. SEO checks search basics like page titles and mobile setup. GEO checks how easily AI tools can read and cite your site. No email needed." cta={false}>

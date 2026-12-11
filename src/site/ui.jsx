@@ -2,12 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { track } from '@vercel/analytics'
 import { BOOK, EMAIL } from '../designs/content.jsx'
 import { pricing, products, SOCIALS, serviceList, WHOP } from './facts.js'
-import Ground from './Ground.jsx'
 import './site.css'
+import './daylight.css'
 
-// Shared pieces for every page of Direction A (Spark Cloud). One button, one nav, one footer, one closing band.
-// Services and Pricing are sections of the home page (the wheel and the subscription), not pages of their own
-const LINKS = [['services', '/#services', 'Services'], ['pricing', '/#pricing', 'Pricing'], ['grader', '/grader', 'SEO and GEO checker']]
+// Shared pieces for the public site. The site checker is a separate page and pricing stays on the home page.
+const LINKS = [['services', '/#services', 'Services'], ['grader', '/grader', 'Site checker'], ['pricing', '/#pricing', 'Pricing']]
 
 // `from` names where the button sits, so analytics can tell which Book a call gets used
 // data-from also tells src/lib/booking.js where a finished booking started (call_booked)
@@ -107,8 +106,7 @@ function useReveal() {
 export function Shell({ title, active, band = true, bandTitle, bandLine, className = '', children }) {
   useEffect(() => { document.title = title }, [title])
   useReveal()
-  return <div className={`st st-dark ${className}`.trim()}>
-    <Ground />
+  return <div className={`st st-daylight ${className}`.trim()}>
     <a className="skip" href="#main">Skip to content</a>
     <Nav active={active} />
     <main id="main">{children}</main>
