@@ -2,7 +2,7 @@
 // URLs and keywords come from the plan's SEO table. Every service page names two case studies from content.jsx.
 // No clients, testimonials or numbers are invented here. Pages that still need proof we don't have yet are noindex.
 
-import { customQuote, serviceList } from '../site/facts.js'
+import { customQuote, serviceList, siteOwnership } from '../site/facts.js'
 
 // How every project runs, from the 2026-10-15 offer pass. Terms beyond this are set in the written scope.
 export const process = [
@@ -48,13 +48,13 @@ export const services = [
     title: 'SEO and GEO Services | SparkTech Studios',
     description: 'SEO and GEO for businesses. We help your site show up on Google and get named in AI answers like ChatGPT and Perplexity. Book a call.',
     name: 'SEO and GEO',
-    h1: 'Get Found On Google And In AI Answers',
+    h1: 'Get found on Google and in AI answers',
     // What it is, in plain lines. No price is published for this service, and no rankings are promised.
-    lede: 'SEO helps people find your site in Google search results. GEO helps AI tools like ChatGPT and Perplexity understand and cite your site. Both start with a site that says clearly what you do.',
+    lede: 'A parent looking for a dentist might search Google for “family dentist near me” or ask ChatGPT which practices see kids on Saturdays. Your website should answer both questions.',
     points: [
-      ['Fix the basics', 'Fast pages, clear titles and a sitemap Google can read.'],
-      ['Answer real questions', 'Pages that answer what your customers ask, in plain words.'],
-      ['Make it easy to cite', 'Clear facts about your business that AI tools can quote and link to.'],
+      ['Help Google find the right page', 'Search engine optimization (SEO) starts with a page for each service. We give it a descriptive title, check how quickly it loads and include it in your sitemap so Google can find it.'],
+      ['Answer the question on the page', 'If your practice sees children on Saturdays, say so next to your opening hours. Include the address and a booking link so a parent can schedule a visit without making a call.'],
+      ['Give AI tools a reliable source', 'Generative engine optimization (GEO) helps tools like ChatGPT and Perplexity understand and cite your site. We check that the hours, location and services in your page text match the structured data that software reads.'],
     ],
     bandTitle: 'Want People To Find You?',
     cases: [],
@@ -156,7 +156,7 @@ const faqs = {
     ['What does a website cost?', 'A flat $500 a month. That covers the build, maintenance and your updates, with no build fee.'],
     ['How long does it take?', 'Days, not months. The dates go in the written scope.'],
     ['What do you build it on?', 'A stack named in the written scope, with a CMS for the pages you change often.'],
-    ownership,
+    siteOwnership,
   ],
   'startup-mvp': [
     ['What does an MVP cost?', customQuote],
@@ -167,7 +167,7 @@ const faqs = {
   retainers: [
     ['What does it cost?', 'It’s part of the same flat $500 a month: maintenance and your updates included.'],
     ['What stack do you work on?', `The sites and apps we build. Anything else is settled in the written scope.`],
-    ownership,
+    siteOwnership,
   ],
 }
 // SEO and GEO questions: plain answers, no promised rankings.
@@ -176,7 +176,7 @@ faqs['seo-aeo'] = [
   ['How is it different from SEO?', 'SEO, or search engine optimization, helps people find your site in search results. GEO helps AI tools understand your site and cite it in their answers. Both start with a fast site that says clearly what you do.'],
   ['Do you promise first place on Google?', 'No one honest can. We fix what holds a site back, write pages that answer real questions and make your facts easy to cite.'],
   ['What does it cost?', customQuote],
-  ['Can I check my site first?', 'Yes. Our free checker scores your site out of 100 and lists what to fix first, at sparktechstudio.com/grader.'],
+  ['Can I check my site first?', 'Yes. The free checker scores your site out of 100 and lists what to fix first.'],
 ]
 for (const s of services) s.faq = faqs[s.slug]
 

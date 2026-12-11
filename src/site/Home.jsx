@@ -5,16 +5,16 @@ import ServiceSelector from './ServiceSelector.jsx'
 import Path from './Path.jsx'
 import { PlanCard } from './Plan.jsx'
 import { homeMeta } from '../designs/pages.jsx'
-import { membershipOffer, pricing, customQuote, WHOP } from './facts.js'
+import { membershipOffer, pricing, customQuote, siteOwnership } from './facts.js'
 
 const faq = [
   ['What does SparkTech Studios do?', 'We design and build websites, keep them running, and help them get found on Google and in AI answers. We also build AI agents, apps and startup MVPs.'],
   ['How does a custom project start?', 'Book a call and tell us what you need. We put the deliverables, price, and dates in writing before work starts.'],
   ['How does the membership work?', pricing.site.scope],
   ['How fast can my site be live?', 'Days, not months. The dates go in the written scope.'],
-  ['How do I pay?', 'By card through Whop, month to month. You can cancel anytime.' + (WHOP.checkoutReady ? ' Start the membership from the price above, or book a call first.' : '')],
+  ['How do I pay?', 'By card through Whop.'],
   ['What are SEO and GEO?', 'Search engine optimization (SEO) helps people find your site in search results. Generative engine optimization (GEO) helps tools like ChatGPT and Perplexity understand and cite your site.'],
-  ['Who owns the site?', 'Ownership, access and support are spelled out in the written scope before any work starts.'],
+  siteOwnership,
 ]
 
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
