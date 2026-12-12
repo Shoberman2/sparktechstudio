@@ -1,11 +1,10 @@
 import { useEffect } from 'react'
 import { track } from '@vercel/analytics'
-import { Shell, Book, Sec, Faq, JsonLd, Band } from './ui.jsx'
+import { Shell, Book, Join, Sec, Faq, JsonLd, Band } from './ui.jsx'
 import ServiceSelector from './ServiceSelector.jsx'
 import Path from './Path.jsx'
-import { PlanCard } from './Plan.jsx'
 import { homeMeta } from '../designs/pages.jsx'
-import { membershipOffer, pricing, customQuote, siteOwnership } from './facts.js'
+import { membershipOffer, pricing, WHOP, siteOwnership } from './facts.js'
 
 const faq = [
   ['What does SparkTech Studios do?', 'We design and build websites, keep them running, and help them get found on Google and in AI answers. We also build AI agents, apps and startup MVPs.'],
@@ -19,6 +18,24 @@ const faq = [
 
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
 const planLd = { '@context': 'https://schema.org', '@type': 'Service', name: 'SparkTech Studios Website Membership', serviceType: 'Website design, hosting and maintenance', url: 'https://www.sparktechstudio.com/#pricing', provider: { '@id': 'https://www.sparktechstudio.com/#org' }, description: pricing.site.scope, offers: membershipOffer }
+
+function Offer({ name, price, unit, features, children }) {
+  return (
+    <article className="offer">
+      <h3>{name}</h3>
+      <p className="offer-price">{price}{unit && <span>{unit}</span>}</p>
+      <ul>
+        {features.map(feature => <li key={feature}>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M4 10.5 8 14.5 16.5 5.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          {feature}
+        </li>)}
+      </ul>
+      {children}
+    </article>
+  )
+}
 
 export default function Home() {
   // Preserve the price-view event and screen buckets as the layout changes.
@@ -48,23 +65,45 @@ export default function Home() {
         </div>
       </section>
 
-      <ServiceSelector />
       <Path />
+      <ServiceSelector />
+
+      <section className="sec day-checker" id="checker" aria-labelledby="checker-title">
+        <div className="wrap">
+          <div>
+            <h2 id="checker-title">How Easy Are You To Find?</h2>
+            <p>Get a free SEO and GEO score with a list of fixes. No email needed.</p>
+            <a className="btn" href="/grader">Check my website</a>
+          </div>
+          <dl>
+            <div><dt>SEO</dt><dd>Help people find your site in search.</dd></div>
+            <div><dt>GEO</dt><dd>Help AI tools read and cite your site.</dd></div>
+          </dl>
+        </div>
+      </section>
 
       <section className="sec day-price" id="pricing" aria-labelledby="price-title">
         <div className="wrap">
           <h2 id="price-title">Find The Right Fit</h2>
           <div className="day-price-layout">
-            <div>
-              <h3>Website Membership</h3>
-              <p>Design, hosting, updates and support.</p>
-              <PlanCard />
-            </div>
-            <div>
-              <h3>Custom Project</h3>
-              <p>{customQuote}</p>
+            <Offer name={pricing.site.name} price={pricing.site.price} unit="/ month" features={[
+              'Website design and development',
+              'Hosting and maintenance',
+              'Content and feature updates',
+              'Page titles and sitemap',
+              'No upfront build fee',
+            ]}>
+              {WHOP.checkoutReady ? <Join from="price-card" /> : <Book from="membership" />}
+            </Offer>
+            <Offer name="Custom Project" price="By quote" features={[
+              'Project planning call',
+              'Written scope, price and timeline',
+              'Custom website, app or AI agent',
+              'Testing before launch',
+              'Launch support',
+            ]}>
               <Book from="custom-project" />
-            </div>
+            </Offer>
           </div>
         </div>
       </section>

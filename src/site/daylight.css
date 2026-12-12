@@ -1,17 +1,10 @@
-@font-face {
-  font-family: 'DM Sans';
-  src: url('/fonts/dm-sans.woff2') format('woff2');
-  font-weight: 400 700;
-  font-display: swap;
-}
 .st.st-daylight {
-  --sans: 'DM Sans', system-ui, sans-serif;
   --ink: #191918;
   --ink-2: #45453f;
   --ink-3: #5b5b53;
   --surface-dim: #f4f4f1;
-  --accent: #ffd15c;
-  --accent-hover: #f4bf38;
+  --accent: #a57918;
+  --button-hover: #343430;
   --accent-text: #785500;
   --nav-h: 72px;
   --gutter: clamp(20px, 5.4vw, 78px);
@@ -31,9 +24,9 @@
   outline-offset: 4px;
 }
 .st-daylight .btn {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--ink);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
   font-weight: 600;
   letter-spacing: 0;
   min-height: 52px;
@@ -42,13 +35,13 @@
   box-shadow: none;
 }
 .st-daylight .btn:hover:not(:disabled) {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background: var(--button-hover);
+  border-color: var(--button-hover);
   box-shadow: none;
 }
 .st-daylight .btn:disabled {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--ink);
+  border-color: var(--ink);
   box-shadow: none;
   cursor: default;
   opacity: .55;
@@ -127,8 +120,8 @@
   margin-inline: auto;
   font-size: min(9.4vw, 126px);
   line-height: .95;
-  letter-spacing: -.055em;
-  font-weight: 650;
+  letter-spacing: -.04em;
+  font-weight: 700;
 }
 .st-daylight .day-hero p {
   max-width: 570px;
@@ -141,8 +134,8 @@
 .st-daylight .day-hero .actions { margin: 0; }
 
 .st-daylight :is(#services, #checker, #pricing, #faq, .day-service-anchor) { scroll-margin-top: var(--nav-h); }
-.st-daylight .day-service-anchor { position: absolute; top: 0; left: 0; }
-.st-daylight .editorial h2, .st-daylight .day-price h2 { text-align: center; }
+.st-daylight .day-service-anchor { display: block; }
+.st-daylight .day-services h2, .st-daylight .day-price h2 { text-align: center; }
 .st-daylight .day-choices {
   width: max-content;
   max-width: 100%;
@@ -166,30 +159,75 @@
   background: #fff;
   color: var(--accent-text);
 }
-.st-daylight .day-price-layout > div > p {
-  margin: 18px 0 7px;
-  max-width: 44ch;
-  font-size: 20px;
-}
+.st-daylight .path .rc circle { fill: var(--ink); stroke: var(--ink); }
+.st-daylight .path .rc path { stroke: white; }
+.st-daylight .path-rail li:not(:last-child)::after { background: var(--ink); }
+.st-daylight .faq summary i::before, .st-daylight .faq summary i::after { background: var(--ink); }
 .st-daylight .path { padding-top: clamp(45px, 7vw, 96px); }
 .st-daylight .path h3, .st-daylight .path p { text-shadow: none; }
 .st-daylight .path h3, html.rv .st-daylight .path-rail li:not(.done) h3 { color: var(--ink); }
 .st-daylight .path-rail li:not(:last-child)::before { background: #d7d7d0; }
 html.rv .st-daylight .path-rail li:not(.done) .rc circle { fill: #fff; stroke: var(--ink-3); }
 
-.st-daylight .day-price-layout > div > .btn { margin-top: 18px; }
+.st-daylight .day-service-panel {
+  max-width: 1010px;
+  margin: clamp(38px, 5vw, 60px) auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(28px, 8vw, 135px);
+}
+.st-daylight .day-service-panel[hidden] { display: none; }
+.st-daylight .day-service-panel h3 { font-size: clamp(33px, 5vw, 57px); }
+.st-daylight .day-service-panel p, .st-daylight .day-checker p {
+  margin: 18px 0 7px;
+  max-width: 44ch;
+  font-size: 20px;
+}
+.st-daylight .day-service-panel dl, .st-daylight .day-checker dl { display: grid; gap: 22px; }
+.st-daylight .day-service-panel dt { font-size: 20px; font-weight: 600; color: var(--ink); }
+.st-daylight .day-service-panel dt a { text-decoration: underline; text-underline-offset: 4px; }
+
+.st-daylight .day-checker { background: var(--surface-dim); }
+.st-daylight .day-checker .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, .55fr);
+  align-items: center;
+  gap: clamp(35px, 7vw, 92px);
+}
+.st-daylight .day-checker h2 { max-width: 14ch; }
+.st-daylight .day-checker .btn { margin-top: 18px; }
+.st-daylight .day-checker dt {
+  color: var(--ink);
+  font-size: clamp(34px, 4vw, 46px);
+  font-weight: 700;
+  letter-spacing: -.045em;
+}
 .st-daylight .day-price-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
-  gap: clamp(40px, 9vw, 125px);
-  margin: clamp(40px, 6vw, 68px) auto 0;
-  max-width: 970px;
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: clamp(34px, 5vw, 60px) auto 0;
+  max-width: 920px;
 }
-.st-daylight .day-price-layout .pl { max-width: 430px; margin: 27px 0 0; align-items: center; color: var(--ink); }
-.st-daylight .day-price-layout .mc-wrap { width: min(100%, 430px); }
-.st-daylight .day-price-layout .pl-buy { margin-top: 26px; }
-.st-daylight .mc-shadow { background: rgb(0 0 0 / 19%); }
+.st-daylight .offer {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(26px, 3vw, 44px);
+  border-radius: 26px;
+  color: var(--ink);
+  background: var(--surface-dim);
+}
+.st-daylight .offer:first-child { color: #fff; background: var(--ink); }
+.st-daylight .offer h3 { color: inherit; font-size: clamp(23px, 2.3vw, 30px); line-height: 1.2; letter-spacing: -.025em; font-weight: 600; }
+.st-daylight .offer-price { display: flex; align-items: baseline; gap: 10px; margin: 20px 0 32px; font-size: clamp(46px, 5vw, 62px); font-weight: 600; line-height: 1; letter-spacing: -.04em; }
+.st-daylight .offer-price span { font-size: 18px; letter-spacing: 0; font-weight: 400; }
+.st-daylight .offer ul { display: grid; gap: 14px; margin-bottom: 36px; }
+.st-daylight .offer li { display: flex; gap: 12px; font-size: 17px; line-height: 1.4; }
+.st-daylight .offer svg { flex: none; margin-top: 2px; }
+.st-daylight .offer .btn { margin-top: auto; }
+.st-daylight .offer:first-child .btn { background: #fff; color: var(--ink); border-color: #fff; }
+.st-daylight .offer:first-child .btn:hover { background: #e8e8e5; }
+.st-daylight .offer:first-child .btn:focus-visible { outline-color: #fff; }
 
 .st-daylight .phead p {
   font-size: clamp(18px, 2vw, 23px);
@@ -220,16 +258,16 @@ html.rv .st-daylight .path-rail li:not(.done) .rc circle { fill: #fff; stroke: v
 .st-daylight .faq-item { background: var(--surface-dim); box-shadow: none; }
 .st-daylight .band {
   padding: clamp(66px, 8vw, 112px) var(--gutter);
-  background: var(--accent);
-  color: var(--ink);
+  background: var(--ink);
+  color: #fff;
 }
 .st-daylight .band-box { padding: 0; border: 0; border-radius: 0; outline: 0; background: transparent; backdrop-filter: none; }
-.st-daylight .band-box h2, .st-daylight .band-box p { color: var(--ink); }
+.st-daylight .band-box h2, .st-daylight .band-box p { color: #fff; }
 .st-daylight .band-box .actions { margin-top: 28px; }
-.st-daylight .band-box .btn { background: var(--ink); border-color: var(--ink); color: #fff; }
-.st-daylight .band-box .btn.ghost { background: transparent; color: var(--ink); }
-.st-daylight .band-box .btn:hover:not(:disabled) { background: white; border-color: var(--ink); color: var(--ink); }
-.st-daylight .band-box .btn:focus-visible { outline-color: var(--ink); }
+.st-daylight .band-box .btn { background: #fff; border-color: #fff; color: var(--ink); }
+.st-daylight .band-box .btn.ghost { background: transparent; color: #fff; }
+.st-daylight .band-box .btn:hover:not(:disabled) { background: #e8e8e5; border-color: #e8e8e5; color: var(--ink); }
+.st-daylight .band-box .btn:focus-visible { outline-color: #fff; }
 
 .st-daylight .ft { padding: clamp(44px, 5vw, 72px) 0 32px; background: #fff; backdrop-filter: none; }
 .st-daylight .ft-wide { max-width: 820px; }
@@ -276,11 +314,14 @@ html.rv .st-daylight .path-rail li:not(.done) .rc circle { fill: #fff; stroke: v
 @media (max-width: 750px) {
   .st-daylight .day-hero { min-height: 610px; }
   .st-daylight .day-hero .wrap { padding-top: 96px; }
-  .st-daylight .day-hero h1 { font-size: 9.95vw; }
+  .st-daylight .day-hero h1 { font-size: 9.8vw; }
   .st-daylight .day-hero p { margin: 25px auto 17px; max-width: 30ch; }
   .st-daylight .day-hero img { top: 78%; bottom: auto; transform: translateY(-50%); left: -3%; width: 106%; max-width: none; }
-  .st-daylight .day-price-layout { grid-template-columns: 1fr; }
-  .st-daylight .day-price-layout .pl { max-width: 390px; margin-inline: auto; }
+  .st-daylight .day-service-panel, .st-daylight .day-checker .wrap { grid-template-columns: 1fr; }
+  .st-daylight .day-checker dl { grid-template-columns: 1fr 1fr; gap: 17px; }
+  .st-daylight .day-choices a { padding-inline: clamp(8px, 3vw, 16px); }
+  .st-daylight .day-price-layout { grid-template-columns: 1fr; max-width: 450px; }
+
   .st-daylight .ft-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 385px) {

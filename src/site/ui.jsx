@@ -19,7 +19,7 @@ export const Join = ({ className = '', from = 'page' }) => <a className={`btn gh
 export const JsonLd = ({ data }) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
 
 function Brand() {
-  return <a href="/" className="brand"><img src="/favicon-tab.svg" width="26" height="26" alt="" /><span>SparkTech Studios</span></a>
+  return <a href="/" className="brand"><img src="/favicon.svg" width="26" height="26" alt="" /><span>SparkTech Studios</span></a>
 }
 
 function Nav({ active }) {
@@ -73,7 +73,7 @@ function Footer() {
       <nav aria-label="Legal"><h2>Legal</h2><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/sitemap.xml">Sitemap</a></nav>
     </div>
     <div className="ft-wide ft-legal">
-      <a href="/" className="ft-mark"><img src="/favicon-tab.svg" width="22" height="22" alt="" /><span>© {new Date().getFullYear()} SparkTech Studios, Inc.</span></a>
+      <a href="/" className="ft-mark"><img src="/favicon.svg" width="22" height="22" alt="" /><span>© {new Date().getFullYear()} SparkTech Studios, Inc.</span></a>
     </div>
   </footer>
 }
