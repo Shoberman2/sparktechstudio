@@ -94,6 +94,20 @@
 .st-daylight .menu-btn { font-weight: 600; }
 .st-daylight .sheet { background: #fff; }
 
+/* A continuous slate ground behind the home navigation and spark. */
+.st.st-home {
+  --slate: #102432;
+  --mist: #edf2f5;
+  background: var(--mist);
+}
+.st-home .nav, .st-home .nav.solid, .st-home .day-hero { background: var(--slate); }
+.st-home .nav-in :is(.brand, .menu-btn, .nav-links a), .st-home .day-hero h1 { color: white; }
+.st-home .nav-in .brand img { filter: saturate(.55) brightness(1.65); }
+.st-home :is(.nav-in, .day-hero) .btn { background: white; border-color: white; color: var(--slate); }
+.st-home .day-hero .btn.ghost { background: var(--slate); border-color: #acb9c2; color: white; }
+.st-home :is(.nav-in, .day-hero) .btn:hover { background: #dce6ec; border-color: #dce6ec; color: var(--slate); }
+.st-home :is(.nav-in, .day-hero) :focus-visible { outline-color: white; }
+
 .st-daylight .day-hero {
   position: relative;
   isolation: isolate;
@@ -103,12 +117,20 @@
   text-align: center;
   overflow: hidden;
 }
-.st-daylight .day-hero picture { position: absolute; inset: 0; }
+.st-daylight .day-hero picture {
+  position: absolute;
+  inset: 0;
+  /* The artwork has a white canvas. Invert to black, then screen out that canvas. */
+  mix-blend-mode: screen;
+  /* Keep the spark clear below the actions and quiet behind the copy. */
+  mask-image: linear-gradient(to bottom, transparent 28%, rgb(0 0 0 / 14%) 54%, black 74%);
+}
 .st-daylight .day-hero img {
   position: absolute;
   inset: auto 0 -18vw;
   width: 100%;
-  opacity: .71;
+  filter: invert(1) grayscale(1) sepia(.85);
+  opacity: .84;
   pointer-events: none;
 }
 .st-daylight .day-hero .wrap {
@@ -129,7 +151,7 @@
   margin: 34px auto 23px;
   font-size: clamp(18px, 2.15vw, 25px);
   line-height: 1.32;
-  color: var(--ink);
+  color: #e3ebef;
 }
 .st-daylight .day-hero .actions { margin: 0; }
 
@@ -301,6 +323,9 @@ html.rv .st-daylight .path-rail li:not(.done) .rc circle { fill: #fff; stroke: v
 .st-daylight .service-article .links { justify-content: flex-start; gap: 0 24px; }
 .st-daylight .service-article .links a { text-decoration: underline; text-underline-offset: 5px; font-size: 17px; }
 .st-daylight .service-article nav h2 { margin-bottom: 10px; }
+
+.st-home .day-choices, .st-home .day-checker, .st-home .offer:last-child, .st-home .faq-item { background: white; }
+.st-home .day-choices a[aria-current='true'] { background: var(--slate); color: white; }
 
 @media (max-width: 860px) {
   .st.st-daylight { --nav-h: 65px; }
