@@ -1,5 +1,9 @@
 # Design System — SparkTech Studio
 
+## Membership and custom projects (2026-12-11)
+
+Show two vertical offers with checked features and bottom-aligned actions, stacked on phones. The website membership uses the current monthly price and Whop checkout. Custom projects start with a quote and a call. Use Instrument Sans, flat ink buttons, white actions on dark sections and the original bronze mark on white. Keep the spark artwork, descriptive headline, compact footer and direct ownership answer. The compact service selector and dedicated checker section link to the service articles.
+
 ## Editorial (2026-12-11)
 
 Spencer selected Editorial. Keep the Daylight spark artwork and colors. Use self-hosted DM Sans, flat gold or outlined buttons with no glow, and a headline that names the services. Show websites, SEO and GEO, AI agents and apps in alternating sections before How It Works. The service links jump to each example, including legacy fragments. Use labeled examples and SparkTech's own checker snapshot. No client work. The inquiry and order demos only change local display state.
