@@ -1,19 +1,29 @@
-# React + Vite
+# SparkTech Studios
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[Visit SparkTech Studios](https://www.sparktechstudio.com) to see our work and talk to us about a project.
 
-Currently, two official plugins are available:
+We design, build and maintain websites for businesses. We also build web apps, AI agents and early versions of startup products. We also offer search optimization for Google and AI search tools.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Run the website locally
 
-## React Compiler
+Use Node.js and npm from the project root. Install from the lockfile and start the Vite development server.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```sh
+npm ci
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Open the local URL printed by Vite. For a visual check, follow the links from the homepage to the services and work pages. Avoid submitting real enquiries while testing.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Check the production build
+
+```sh
+npm run lint
+npm run build
+npm run preview
+```
+
+The build compiles the React client, builds the server rendering entry and runs `scripts/prerender.mjs`. Check the preview in a narrow mobile viewport and on desktop. Load an interior page directly and refresh it. The local preview covers the built frontend. Check hosting rules and server integrations separately before any release.
 
 ## UTM naming for outreach
 
