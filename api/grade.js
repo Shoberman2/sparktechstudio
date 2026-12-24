@@ -6,12 +6,11 @@
 //                                                broken links, contact or call to action
 //
 // The full report is shown on the page; nothing is emailed or stored (founder, 2026-11-21: "just show the report on the website").
-import { lookup } from 'node:dns/promises'
-import net from 'node:net'
+import { createSafeFetch } from './_lib/safeFetch.js'
 
 export const config = { maxDuration: 90 }
 
-const UA = 'Mozilla/5.0 (compatible; WebsiteGrader/1.0)'
+const safeFetch = createSafeFetch()
 const MAX_HTML = 2_000_000
 const MAX_LINKS = 30
 const recent = new Map() // ip -> timestamps, best-effort per-instance rate limit
@@ -22,46 +21,6 @@ function tooMany(ip, limit) {
   times.push(now)
   recent.set(ip, times)
   return times.length > limit
-}
-
-/* ---------- Fetching other people's sites safely ---------- */
-
-// Addresses this function must never call: loopback, private networks, link-local (cloud metadata), and the like
-function isPrivate(ip) {
-  if (net.isIPv4(ip)) {
-    const [a, b] = ip.split('.').map(Number)
-    return a === 0 || a === 10 || a === 127 || a >= 224 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) ||
-      (a === 192 && b === 168) || (a === 192 && b === 0) || (a === 100 && b >= 64 && b <= 127) || (a === 198 && (b === 18 || b === 19))
-  }
-  const v = ip.toLowerCase()
-  const mapped = v.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/)
-  if (mapped) return isPrivate(mapped[1])
-  return v === '::' || v === '::1' || v.startsWith('fc') || v.startsWith('fd') || v.startsWith('fe8') || v.startsWith('fe9') ||
-    v.startsWith('fea') || v.startsWith('feb') || v.startsWith('ff') || v.startsWith('64:ff9b') || v.startsWith('::ffff:')
-}
-
-async function assertPublic(u) {
-  if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new Error('blocked')
-  if (u.username || u.password) throw new Error('blocked')
-  if (u.port && u.port !== '80' && u.port !== '443') throw new Error('blocked')
-  const host = u.hostname.replace(/^\[|\]$/g, '')
-  const addrs = net.isIP(host) ? [{ address: host }] : await lookup(host, { all: true })
-  if (!addrs.length || addrs.some(a => isPrivate(a.address))) throw new Error('blocked')
-}
-
-// fetch that checks every hop of a redirect chain before following it
-async function safeFetch(start, { method = 'GET', timeout = 10000 } = {}) {
-  let url = new URL(start)
-  const signal = AbortSignal.timeout(timeout)
-  for (let hop = 0; hop < 6; hop++) {
-    await assertPublic(url)
-    const res = await fetch(url, { method, redirect: 'manual', signal, headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml,*/*;q=0.8', 'Accept-Language': 'en-US,en;q=0.9' } })
-    const next = res.status >= 300 && res.status < 400 && res.headers.get('location')
-    if (!next) return { res, url }
-    res.body?.cancel().catch(() => {})
-    url = new URL(next, url)
-  }
-  throw new Error('too many redirects')
 }
 
 async function readText(res) {
@@ -75,7 +34,7 @@ async function readText(res) {
     chunks.push(value); size += value.length
   }
   reader.cancel().catch(() => {})
-  return Buffer.concat(chunks).toString('utf8')
+  return Buffer.concat(chunks).subarray(0, MAX_HTML).toString('utf8')
 }
 
 /* ---------- Reading the HTML (small and dependency-free on purpose) ---------- */
@@ -122,7 +81,7 @@ async function checkLinks(html, base) {
       if (res.status === 404 || res.status === 410 || res.status >= 500) broken.push({ href, status: res.status })
     } catch (err) {
       // A domain that no longer exists is a broken link. A slow or guarded server is not; leave those out.
-      if (err?.code === 'ENOTFOUND' || err?.cause?.code === 'ENOTFOUND') { checked++; broken.push({ href, status: 'no such site' }) }
+      if (err?.code === 'ENOTFOUND') { checked++; broken.push({ href, status: 'no such site' }) }
     }
   }
   const queue = [...list]
