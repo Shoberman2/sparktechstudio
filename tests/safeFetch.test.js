@@ -14,12 +14,21 @@ import { createSafeFetch, isPrivate } from '../api/_lib/safeFetch.js'
 const PUBLIC = '127.0.0.1', PRIVATE = '10.0.0.1'
 const refuse = ip => ip !== PUBLIC
 const page = '<html><body>Hello from the page</body></html>'
+const large = Array.from({ length: 200_000 }, (_, i) => `<p>${i}</p>`).join('')
+const bomb = zlib.deflateRawSync(Buffer.alloc(300_000_000))
 let server, port, secure, securePort, ca, dir, answers, lookups, asked
 
 const routes = {
   '/': (_, res) => res.end(page),
   '/gzip': (_, res) => { res.setHeader('Content-Encoding', 'gzip'); res.end(zlib.gzipSync(page)) },
   '/br': (_, res) => { res.setHeader('Content-Encoding', 'br'); res.end(zlib.brotliCompressSync(page)) },
+  '/deflate': (_, res) => { res.setHeader('Content-Encoding', 'deflate'); res.end(zlib.deflateSync(page)) },
+  '/deflate-raw': (_, res) => { res.setHeader('Content-Encoding', 'deflate'); res.end(zlib.deflateRawSync(page)) },
+  '/deflate-large': (_, res) => { res.setHeader('Content-Encoding', 'deflate'); res.end(zlib.deflateRawSync(large)) },
+  '/deflate-broken': (_, res) => { res.setHeader('Content-Encoding', 'deflate'); res.end('this is not compressed') },
+  '/deflate-gzip': (_, res) => { res.setHeader('Content-Encoding', 'gzip, deflate'); res.end(zlib.deflateRawSync(zlib.gzipSync(page))) },
+  '/deflate-bomb': (_, res) => { res.setHeader('Content-Encoding', 'deflate'); res.end(bomb) },
+  '/deflate-empty': (_, res) => { res.setHeader('Content-Encoding', 'deflate'); res.end() },
   '/cut': (_, res) => { res.setHeader('Content-Encoding', 'gzip'); res.end(zlib.gzipSync(page).subarray(0, -6)) },
   '/to-private': (_, res) => { res.writeHead(302, { Location: `http://inside.test:${port}/` }); res.end() },
   '/to-metadata': (_, res) => { res.writeHead(302, { Location: 'http://169.254.169.254/latest/meta-data/' }); res.end() },
@@ -94,6 +103,27 @@ test('a secure page must have a certificate for its own name', async () => {
 
 test('unpacks compressed pages, even one that ends early', async () => {
   for (const path of ['/gzip', '/br', '/cut']) assert.equal(await read(await make()(`http://shop.test:${port}${path}`)), page, path)
+})
+
+test('unpacks deflate with and without its wrapper', async () => {
+  const get = async path => read(await make()(`http://shop.test:${port}${path}`))
+  assert.equal(await get('/deflate'), page)
+  assert.equal(await get('/deflate-raw'), page)
+  assert.equal(await get('/deflate-large'), large)
+  assert.equal(await get('/deflate-gzip'), page)
+  assert.equal(await get('/deflate-empty'), '')
+  await assert.rejects(get('/deflate-broken'))
+})
+
+test('unpacks only as fast as it is read, so a tiny page cannot fill the memory', async () => {
+  const { res } = await make()(`http://shop.test:${port}/deflate-bomb`)
+  const before = process.memoryUsage()
+  const reader = res.body.getReader()
+  await reader.read()
+  await new Promise(done => setTimeout(done, 300))
+  const now = process.memoryUsage()
+  assert.ok(now.external + now.arrayBuffers - before.external - before.arrayBuffers < 40_000_000)
+  await reader.cancel()
 })
 
 test('follows redirects, reports where it ended, and stops a loop', async () => {

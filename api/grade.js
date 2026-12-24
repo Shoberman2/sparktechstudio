@@ -34,7 +34,7 @@ async function readText(res) {
     chunks.push(value); size += value.length
   }
   reader.cancel().catch(() => {})
-  return Buffer.concat(chunks).toString('utf8')
+  return Buffer.concat(chunks).subarray(0, MAX_HTML).toString('utf8')
 }
 
 /* ---------- Reading the HTML (small and dependency-free on purpose) ---------- */

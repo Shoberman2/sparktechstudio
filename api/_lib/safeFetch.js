@@ -36,10 +36,19 @@ const blocked = () => new Error('blocked')
 // Same settings as the built-in fetch, so a page that ends early still gives what arrived
 const flush = { flush: zlib.constants.Z_SYNC_FLUSH, finishFlush: zlib.constants.Z_SYNC_FLUSH }
 const brotliFlush = { flush: zlib.constants.BROTLI_OPERATION_FLUSH, finishFlush: zlib.constants.BROTLI_OPERATION_FLUSH }
+
+// Servers send "deflate" both with and without the zlib wrapper. The first byte tells which, as in the built-in fetch
+async function* inflateEither(source) {
+  const chunks = source[Symbol.asyncIterator]()
+  const first = await chunks.next()
+  if (first.done) return
+  const all = async function* () { yield first.value; yield* { [Symbol.asyncIterator]: () => chunks } }
+  yield* pipeline(all, (first.value[0] & 0x0f) === 0x08 ? zlib.createInflate(flush) : zlib.createInflateRaw(flush), () => {})
+}
 const decoders = {
   gzip: () => zlib.createGunzip(flush),
   'x-gzip': () => zlib.createGunzip(flush),
-  deflate: () => zlib.createInflate(flush),
+  deflate: () => inflateEither,
   br: () => zlib.createBrotliDecompress(brotliFlush),
 }
 
