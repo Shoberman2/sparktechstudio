@@ -81,10 +81,14 @@ function Score({ score }) {
   </div>
 }
 
-// Only something that looks like a website address runs on its own; anything else waits for the visitor
-const linkSite = () => {
-  const site = (new URLSearchParams(window.location.search).get('url') || '').trim().slice(0, 300)
-  return /^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?([/?#].*)?$/i.test(site) ? site : ''
+// The address the page was opened with. From the home page's box (from=home, 2026-12-25) the visitor typed it, so it runs
+// as typed and a mistake gets the checker's own message. From an outreach link only something that looks like a website
+// address runs on its own; anything else waits for the visitor.
+const opened = () => {
+  const q = new URLSearchParams(window.location.search)
+  const site = (q.get('url') || '').trim().slice(0, 300)
+  if (site && q.get('from') === 'home') return [site, 'home']
+  return /^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?([/?#].*)?$/i.test(site) ? [site, 'link'] : []
 }
 
 const fresh = () => STAGES.map((s, i) => ({ ...s, state: i === 0 ? 'active' : 'wait', note: '' }))
@@ -96,7 +100,7 @@ export default function Grader({ where = 'page' }) {
   const [host, setHost] = useState('')
   const [error, setError] = useState('')
   const [result, setResult] = useState(null)
-  const [from, setFrom] = useState(where) // where this run started: this page's `where`, or `link`
+  const [from, setFrom] = useState(where) // where this run started: this page's `where`, `home` or `link`
   const out = useRef(null)
   const set = (k, state, note = '') => setStages(all => all.map(s => s.k === k ? { ...s, state, note } : s))
 
@@ -133,12 +137,12 @@ export default function Grader({ where = 'page' }) {
     start(site, where)
   }
 
-  // A personal checker link: run once for the address in ?url=, as if the visitor had typed it. Started from a timer
-  // that the cleanup cancels, so React's development double-mount still runs it exactly once.
+  // The home page's box or a personal checker link: run once for the address in ?url=, as if the visitor had typed it
+  // here. Started from a timer that the cleanup cancels, so React's development double-mount still runs it exactly once.
   useEffect(() => {
-    const site = where === 'page' ? linkSite() : ''
+    const [site, how] = where === 'page' ? opened() : []
     if (!site) return
-    const t = setTimeout(() => { setUrl(site); start(site, 'link') }, 0)
+    const t = setTimeout(() => { setUrl(site); start(site, how) }, 0)
     return () => clearTimeout(t)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps -- once, when the page opens
 

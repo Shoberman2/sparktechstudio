@@ -46,4 +46,6 @@ Example: `https://www.sparktechstudio.com/local?utm_source=smartlead&utm_medium=
 
 In Smartlead, put the lead's website variable after `url=` (for example `url={{website}}`) so every lead gets their own link. A plain domain works; a full address with `https://` or a path should be URL-encoded. Anything that does not look like a website address is ignored and the page just shows the empty checker.
 
+The box on the home page opens the same address with `&from=home` added, and those runs are counted with `where: home` (clicks in their results as `grader-home`), so they never mix with the outreach links.
+
 Analytics never stores the address: `src/main.jsx` removes the `url` param before page views and events are sent (utm_* stay). Link runs are counted as `grader_run` / `grader_done` with `where: link`, and clicks in their results as `book_call` / `fix_kit_click` from `grader-link`. Judge the links by: tagged visits to /grader, `grader_done` with `where: link`, then `fix_kit_click`, `book_call` and `call_booked` from `grader-link`.

@@ -1,6 +1,6 @@
 // Prerender every site route to static HTML after `vite build`, so crawlers and AI agents that do not run
 // JavaScript still get the full page. The client hydrates the same tree (src/main.jsx).
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs'
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
@@ -10,6 +10,19 @@ const { pageRoutes, homeMeta } = await import(pathToFileURL(resolve('dist-ssr/pa
 const template = readFileSync(resolve(dist, 'index.html'), 'utf8')
 
 const site = 'https://www.sparktechstudio.com'
+
+// The headline and body weights, fetched with the page instead of after its stylesheet, so the headline doesn't jump when
+// the font arrives. The names carry a build hash, so they are looked up here.
+const fonts = readdirSync(resolve(dist, 'assets')).filter(f => /^instrument-sans-latin-(400|600)-normal-.*\.woff2$/.test(f))
+if (fonts.length !== 2) throw new Error(`Expected two Instrument Sans files to preload, found: ${fonts.join(', ') || 'none'}`)
+const preload = fonts.map(f => `    <link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />\n`).join('')
+
+// The site never states what the membership costs (Spencer, 2026-12-25: "Don't mention the price outright in the
+// website."). A dollar amount, a price in the structured data or a bare "500 a month" anywhere we publish fails the build.
+// The free checker's `"price":0` is the one exception. Whop's own checkout and store do show the amount.
+const PRICE = /\$\s?\d|USD\s?\d|"(?:price|minPrice|maxPrice)":\s*"?[1-9]|\b500(?:\s|&nbsp;|-)*(?:\/|a|per|each)?\s*(?:mo\b|month)/i
+const priced = []
+const noPrice = (name, text) => { const m = text.match(PRICE); if (m) priced.push(`  ${name}: ...${text.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, ' ')}...`) }
 const routes = [
   { path: '/', ...homeMeta },
   { path: '/grader', title: 'Free SEO and GEO Checker | SparkTech Studios', description: 'Check your website free. Get SEO and GEO scores and a ranked list of fixes for search and AI answers. No email needed.' },
@@ -51,6 +64,10 @@ for (const r of routes) {
     page = page.replace('</head>', () => `  <script type="application/ld+json">${JSON.stringify(webPage).replace(/</g, '\\u003c')}</script>\n  </head>`)
   }
   if (r.noindex) page = page.replace(/(<meta name="robots" content=")[^"]*(")/, (_, a, b) => a + 'noindex' + b)
+  page = page.replace(/( *<link rel="stylesheet")/, (_, a) => preload + a)
+  // The home page opens on the night street, so the phone's own bar takes the colour of its sky
+  if (r.path === '/') page = page.replace(/(<meta name="theme-color" content=")[^"]*(")/, (_, a, b) => a + '#1a2828' + b)
+  noPrice(r.path, page)
   if (r.path === '/') writeFileSync(resolve(dist, 'index.html'), page)
   else if (r.path === '/404') writeFileSync(resolve(dist, '404.html'), page)
   else {
@@ -82,11 +99,11 @@ function toText(html) {
     if (VOID.has(name) || selfClose) continue
     const heading = /^h[1-6]$/.test(name)
     if (!close) {
-      const hide = SKIP.has(name) || /aria-hidden="true"/.test(attrs) || /class="[^"]*\b(skip|actions|band)\b/.test(attrs)
+      const hide = SKIP.has(name) || /aria-hidden="true"/.test(attrs) || /class="[^"]*\b(skip|actions|band|btn)\b/.test(attrs)
       // The service pictures (src/site/Mocks.jsx) are made-up examples: keep their caption, never their sample names or sites
-      const example = !hide && /class="mk[ "]/.test(attrs)
+      const example = !hide && (/class="mk[ "]/.test(attrs) || /role="img"/.test(attrs))
       stack.push(hide || example)
-      if (example) { if (!skip) out.push(`\n\n_Example illustration: ${decode((attrs.match(/aria-label="([^"]*)"/) || [])[1] || 'a sample of the work')}._`); skip++; continue }
+      if (example) { if (!skip) out.push(`\n\n_Example illustration: ${decode((attrs.match(/aria-label="([^"]*)"/) || [])[1] || 'a sample of the work').replace(/\.$/, '')}._\n\n`); skip++; continue }
       if (hide) { skip++; continue }
       if (skip) continue
       // Inside a list item, a heading is the item's bold lead-in and its paragraph follows on the same line
@@ -122,5 +139,14 @@ for (const r of routes.filter(r => !r.noindex)) {
 }
 writeFileSync(resolve(dist, 'llms-full.txt'), full.join('\n') + '\n')
 console.log('wrote llms-full.txt')
+
+noPrice('llms-full.txt', full.join('\n'))
+noPrice('llms.txt', readFileSync(resolve(dist, 'llms.txt'), 'utf8'))
+// The scripts repeat the pages' words once they load. Minified code can hold a harmless `$1`, so only the amount counts.
+for (const f of readdirSync(resolve(dist, 'assets')).filter(f => f.endsWith('.js'))) {
+  if (/\$\s?500\b|\b500 a month/i.test(readFileSync(resolve(dist, 'assets', f), 'utf8'))) priced.push(`  assets/${f}`)
+}
+if (priced.length) throw new Error(`The site must not state a price (see src/site/facts.js):\n${priced.join('\n')}`)
+console.log('no price stated')
 
 rmSync(resolve('dist-ssr'), { recursive: true, force: true })

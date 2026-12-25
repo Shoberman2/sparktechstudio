@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { track } from '@vercel/analytics'
 import { BOOK, EMAIL } from '../designs/content.jsx'
 import { pricing, products, SOCIALS, serviceList, WHOP } from './facts.js'
-import './site.css'
-import './daylight.css'
+import './lit.css'
 
-// Shared pieces for the public site. The site checker is a separate page and pricing stays on the home page.
-const LINKS = [['services', '/#services', 'Services'], ['grader', '/grader', 'Site checker'], ['pricing', '/#pricing', 'Pricing']]
+// Shared pieces for the public site (One Lit Window, 2026-12-25). The site checker is a separate page and the plans stay
+// on the home page. The link reads Plans, not Pricing, because the site doesn't state the price; #pricing is its address.
+const LINKS = [['services', '/services', 'Services'], ['grader', '/grader', 'Site checker'], ['pricing', '/#pricing', 'Plans']]
 
 // `from` names where the button sits, so analytics can tell which Book a call gets used
 // data-from also tells src/lib/booking.js where a finished booking started (call_booked)
@@ -14,7 +14,7 @@ export const Book = ({ className = '', from = 'page', label = 'Book a call' }) =
 
 // Start the membership on Whop (Spencer, 2026-11-24: "Add it, keep Book a call first"). Always the second button, never
 // the first. It opens Whop's checkout for the $500 a month plan in a new tab, and sends whop_checkout {from}.
-export const Join = ({ className = '', from = 'page' }) => <a className={`btn ghost ${className}`.trim()} href={WHOP.checkout} target="_blank" rel="noopener" data-from={from} onClick={() => track('whop_checkout', { from })}>Start for {pricing.site.price} a month</a>
+export const Join = ({ className = '', from = 'page' }) => <a className={`btn ghost ${className}`.trim()} href={WHOP.checkout} target="_blank" rel="noopener" data-from={from} onClick={() => track('whop_checkout', { from })}>Start your membership</a>
 
 export const JsonLd = ({ data }) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
 
@@ -22,36 +22,49 @@ function Brand() {
   return <a href="/" className="brand"><img src="/favicon.svg" width="26" height="26" alt="" /><span>SparkTech Studios</span></a>
 }
 
-function Nav({ active }) {
-  const [solid, setSolid] = useState(false)
+// `over` puts the nav on top of the home page's street: clear at the top, a dark backing as soon as the page moves, then
+// white once the photo is behind it. Every other page has it white from the start.
+function Nav({ active, within, over }) {
+  const [on, setOn] = useState('top') // top | moved | past
   const [open, setOpen] = useState(false)
   const btn = useRef(null)
+  const here = k => active === k ? 'page' : within === k ? 'true' : undefined
   useEffect(() => {
-    const on = () => setSolid(window.scrollY > 8)
-    on(); window.addEventListener('scroll', on, { passive: true })
-    return () => window.removeEventListener('scroll', on)
-  }, [])
+    if (!over) return
+    const hero = document.querySelector('.hero')
+    const see = () => setOn(hero && hero.getBoundingClientRect().bottom <= 72 ? 'past' : window.scrollY > 1 ? 'moved' : 'top')
+    see(); window.addEventListener('scroll', see, { passive: true }); window.addEventListener('resize', see)
+    return () => { window.removeEventListener('scroll', see); window.removeEventListener('resize', see) }
+  }, [over])
+  // While the menu is open everything behind it is inert, so Tab can't reach it. Closing hands focus back to Menu.
   useEffect(() => {
     if (!open) return
-    const key = e => { if (e.key === 'Escape') { setOpen(false); btn.current?.focus() } }
+    const behind = [...document.querySelectorAll('.st > :not(.nav)')], menu = btn.current
+    behind.forEach(el => { el.inert = true })
+    const key = e => { if (e.key === 'Escape') setOpen(false) }
     document.addEventListener('keydown', key)
     document.body.style.overflow = 'hidden'
-    return () => { document.removeEventListener('keydown', key); document.body.style.overflow = '' }
+    return () => {
+      behind.forEach(el => { el.inert = false })
+      document.removeEventListener('keydown', key)
+      document.body.style.overflow = ''
+      menu?.focus({ preventScroll: true })
+    }
   }, [open])
-  return <header className={`nav${solid ? ' solid' : ''}`}>
-    <div className="nav-in">
+  return <header className={`nav${over ? ` over ${on}` : ''}`}>
+    <div className="nav-in" inert={open}>
       <Brand />
       <nav className="nav-links" aria-label="Main">
-        {LINKS.map(([k, href, label]) => <a key={k} href={href} aria-current={active === k ? 'page' : undefined}>{label}</a>)}
+        {LINKS.map(([k, href, label]) => <a key={k} href={href} aria-current={here(k)}>{label}</a>)}
       </nav>
       <Book className="sm" from="nav" />
       <button ref={btn} type="button" className="menu-btn" aria-expanded={open} aria-controls="menu-sheet" onClick={() => setOpen(true)}>Menu</button>
     </div>
     {open && <div className="sheet" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu">
-      <div className="sheet-top"><Brand /><button type="button" className="menu-btn" autoFocus onClick={() => { setOpen(false); btn.current?.focus() }}>Close</button></div>
+      <div className="sheet-top"><Brand /><button type="button" className="menu-btn" autoFocus onClick={() => setOpen(false)}>Close</button></div>
       <nav aria-label="Main">
         <a href="/" onClick={() => setOpen(false)}>Home</a>
-        {LINKS.map(([k, href, label]) => <a key={k} href={href} aria-current={active === k ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>)}
+        {LINKS.map(([k, href, label]) => <a key={k} href={href} aria-current={here(k)} onClick={() => setOpen(false)}>{label}</a>)}
       </nav>
       <Book from="menu" />
     </div>}
@@ -68,7 +81,7 @@ function Footer() {
   return <footer className="ft">
     <div className="ft-wide ft-in reveal">
       <nav aria-label="Services"><h2>Services</h2><a href="/services">All services</a>{PAGES.map(s => <a key={s.path} href={s.path}>{s.nav}</a>)}</nav>
-      <nav aria-label="Studio"><h2>Studio</h2><a href="/">Home</a><a href="/#pricing">Pricing</a><a href="/systems">System</a><a href="/grader">SEO and GEO checker</a><a href="/partners">Partners</a></nav>
+      <nav aria-label="Studio"><h2>Studio</h2><a href="/">Home</a><a href="/#pricing">Plans</a><a href="/systems">System</a><a href="/grader">SEO and GEO checker</a><a href="/partners">Partners</a></nav>
       <nav aria-label="Contact"><h2>Contact</h2><a {...BOOK} data-from="footer-links" onClick={() => track('book_call', { from: 'footer-links' })}>Book a call</a><a href={`mailto:${EMAIL}`}>Email us</a>{SOCIALS.filter(x => x.url).map(x => <a key={x.name} href={x.url} target="_blank" rel="noreferrer me">{x.name}</a>)}</nav>
       <nav aria-label="Legal"><h2>Legal</h2><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/sitemap.xml">Sitemap</a></nav>
     </div>
@@ -78,10 +91,32 @@ function Footer() {
   </footer>
 }
 
-// Closing band (2026-11-21): an outlined gold panel so the last call to action stands out. One statement, Book a call.
-export function Band({ title = 'Have Something To Build?', line = 'Book a call or email us. We reply within two business days.' }) {
-  return <section className="band" aria-label="Book a call">
-    <div className="band-box reveal">
+// The street (Spencer's pick, 2026-12-25): a dark street at night with one shop lit. Two copies of the same photograph, one
+// with that shop's lights off, so the lights can come on. Phones get their own crop. It is the site's signature picture:
+// it sits behind the home page's headline and behind every closing band, and nowhere else.
+export const Street = ({ hero = false }) => <div className="street" aria-hidden="true">
+  {['off', 'on'].map(k => <picture key={k} className={k}>
+    <source media="(max-width: 700px)" srcSet={`/home/window/street-${k}-m.webp`} width="1080" height="1450" />
+    <img src={`/home/window/street-${k}.webp`} alt="" width="2400" height="2103" decoding="async" loading={hero ? undefined : 'lazy'} fetchPriority={hero && k === 'off' ? 'high' : undefined} />
+  </picture>)}
+</div>
+
+// Closing band (2026-12-25): the street again. Its shop is dark until the band is on screen, then the lights come on, once.
+// Without JavaScript or with reduced motion they are simply on.
+export function Band({ title = 'Have Something To Build?', line = 'We reply within two business days.' }) {
+  const band = useRef(null)
+  useEffect(() => {
+    const el = band.current
+    if (!el || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (el.getBoundingClientRect().top < window.innerHeight) return // already on screen: leave them on
+    el.classList.add('dark')
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.remove('dark'); io.disconnect() } }, { threshold: 0.4 })
+    io.observe(el)
+    return () => { io.disconnect(); el.classList.remove('dark') }
+  }, [])
+  return <section className="band" aria-label="Book a call" ref={band}>
+    <Street />
+    <div className="band-box">
       <h2>{title}</h2>
       <p>{line}</p>
       <div className="actions"><Book className="lg" from="band" /><a className="btn ghost lg" href={`mailto:${EMAIL}`}>Email us</a></div>
@@ -103,12 +138,13 @@ function useReveal() {
   }, [])
 }
 
-export function Shell({ title, active, band = true, bandTitle, bandLine, className = '', children }) {
+// `active` is the menu link for this very page; `within` is the one for the section it belongs to.
+export function Shell({ title, active, within, over = false, band = true, bandTitle, bandLine, className = '', children }) {
   useEffect(() => { document.title = title }, [title])
   useReveal()
-  return <div className={`st st-daylight ${className}`.trim()}>
+  return <div className={`st ${className}`.trim()}>
     <a className="skip" href="#main">Skip to content</a>
-    <Nav active={active} />
+    <Nav active={active} within={within} over={over} />
     <main id="main">{children}</main>
     {band && <Band title={bandTitle} line={bandLine} />}
     <Footer />
@@ -126,8 +162,8 @@ export function PageHead({ h1, lede, cta = true, children }) {
   </section>
 }
 
-export function Sec({ title, line, children, id }) {
-  return <section className="sec" id={id}>
+export function Sec({ title, line, children, id, className = '' }) {
+  return <section className={`sec ${className}`.trim()} id={id}>
     <div className="wrap">
       {title && <div className="head reveal"><h2>{title}</h2>{line && <p>{line}</p>}</div>}
       {children}
@@ -169,8 +205,7 @@ export const Flow = ({ steps, label }) => <ol className="flow reveal" style={{ '
 export const Prices = ({ keys, scopes = {} }) => <div className="prices reveal" style={{ '--n': keys.length }}>
   {keys.map(k => { const p = pricing[k]; return <div key={k}>
     <h3>{p.name}</h3>
-    <span className="amt num">{p.price}</span>
-    <span className="unit">{p.unit}</span>
+    {p.price && <><span className="amt num">{p.price}</span><span className="unit">{p.unit}</span></>}
     <p>{scopes[k] || p.short}</p>
   </div> })}
 </div>
@@ -178,5 +213,10 @@ export const Prices = ({ keys, scopes = {} }) => <div className="prices reveal" 
 // Every FAQ is a dropdown (founder, 2026-11-21: "it should always be like that"). Native <details>, so it works without
 // JavaScript, with the keyboard and with a screen reader. The answers stay in the HTML for search engines.
 export const Faq = ({ items }) => <div className="faq">{items.map(([q, a]) => <details key={q} className="faq-item reveal"><summary><span>{q}</span><i aria-hidden="true" /></summary><p>{a}</p></details>)}</div>
+
+// Picture tiles: the whole tile is the link, and its name and line say what the picture shows
+export const Tiles = ({ items, className = '' }) => <ul className={`tiles ${className}`.trim()}>{items.map(({ name, line, href, pic, id }) => <li key={name} id={id} className="reveal">
+  <a href={href}><div className="tile-pic" aria-hidden="true">{pic}</div><h3>{name}</h3><p>{line}</p></a>
+</li>)}</ul>
 
 export const Links = ({ items }) => <ul className="links reveal">{items.map(([label, href]) => <li key={label}><a href={href}>{label}</a></li>)}</ul>

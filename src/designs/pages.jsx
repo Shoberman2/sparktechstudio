@@ -48,7 +48,7 @@ export const services = [
     title: 'SEO and GEO Services | SparkTech Studios',
     description: 'SEO and GEO for businesses. We help your site show up on Google and get named in AI answers like ChatGPT and Perplexity. Book a call.',
     name: 'SEO and GEO',
-    h1: 'Get found on Google and in AI answers',
+    h1: 'Get Found On Google And In AI Answers',
     // What it is, in plain lines. No price is published for this service, and no rankings are promised.
     lede: 'A parent looking for a dentist might search Google for “family dentist near me” or ask ChatGPT which practices see kids on Saturdays. Your website should answer both questions.',
     points: [
@@ -105,7 +105,7 @@ export const services = [
     ...line('retainers'),
     title: 'Website Maintenance and Updates | SparkTech Studios',
     description: 'Website maintenance and updates for small businesses. We fix what breaks, make your edits and keep your site current, in one monthly price.',
-    name: 'Maintenance and growth retainers',
+    name: 'Website maintenance and updates',
     h1: 'Launch Is Day One',
     lede: 'Sites start aging the day they ship. One monthly price keeps yours current, fixed and getting better.',
     // 2026-11-24 (SEO pass): the page was 106 words with no list. Each line restates what the membership already
@@ -128,6 +128,9 @@ export const steps = [
   ['Build and launch', 'Designed, built, tested in a real browser, shipped.'],
   ['Maintain and update', 'Fixes and your updates continue in the same monthly price.'],
 ]
+// The monthly price covers the website membership only. Everything else is a custom project, and what happens after launch
+// is set in its scope (the same answer as `ownership` below).
+export const customSteps = [...steps.slice(0, 3), ['After launch', 'Support and updates are spelled out in your written scope.']]
 
 // A short FAQ per service page: cost, timeline, stack and code ownership. Prices come from `pricing`, stacks from the
 // case studies the page already names. Ownership and anything not published stay with the written scope (2026-10-15 offer pass).
@@ -153,7 +156,7 @@ const faqs = {
     ownership,
   ],
   'web-design': [
-    ['What does a website cost?', 'A flat $500 a month. That covers the build, maintenance and your updates, with no build fee.'],
+    ['What does a website cost?', 'One flat monthly price. It covers the build, maintenance and your updates, with no build fee.'],
     ['How long does it take?', 'Days, not months. The dates go in the written scope.'],
     ['What do you build it on?', 'A stack named in the written scope, with a CMS for the pages you change often.'],
     siteOwnership,
@@ -165,7 +168,7 @@ const faqs = {
     ownership,
   ],
   retainers: [
-    ['What does it cost?', 'It’s part of the same flat $500 a month: maintenance and your updates included.'],
+    ['What does it cost?', 'Maintenance and your updates are part of the same flat monthly price.'],
     ['What stack do you work on?', `The sites and apps we build. Anything else is settled in the written scope.`],
     siteOwnership,
   ],
@@ -230,7 +233,7 @@ export const locations = [
 export const pricingPage = {
   path: '/pricing',
   title: 'Pricing | SparkTech Studios',
-  description: 'The $500 monthly website membership and custom project packages from SparkTech Studios.',
+  description: 'The website membership and custom project packages from SparkTech Studios.',
   // Final numbers pending Spencer's confirmation, so the page stays noindex
   noindex: true,
 }
@@ -260,8 +263,8 @@ export const partnersPage = {
 // The home page's search title (2026-11-24). It used to be the bare brand, which told Google nothing about what we do.
 // Used by the prerender (the <title> crawlers read) and by Home.jsx (the tab title after the page loads).
 export const homeMeta = {
-  title: 'SparkTech Studios | Small Business Websites, $500 a Month',
-  description: 'Websites, apps and AI agents from SparkTech Studios. Get the $500 monthly website membership, a free SEO and GEO check, or a custom quote.',
+  title: 'SparkTech Studios | Small Business Websites and AI Agents',
+  description: 'Websites, apps and AI agents from SparkTech Studios. We build your website and run it. Get a free SEO and GEO check, or book a call.',
 }
 
 export const pageRoutes = [

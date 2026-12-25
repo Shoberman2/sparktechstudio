@@ -16,6 +16,18 @@ The nine pictures in the home page reel (`public/home/fx/<name>.jpg`, `.webp`, `
 
 Maple & Rye Bakery, its customers and its prices are examples, not a client. `scene.js` holds the iPhone hardware and the bakery's site; `scene.css` the devices; `msgs.css` iOS Messages.
 
+## The pictures in use (2026-12-25)
+
+The reel is retired. The service pages and tiles use three of these scenes, exported at 2000px wide (cropped to an even margin) and 1080x1350 for phones, as `public/home/window/<name>.webp` and `<name>-m.webp`:
+
+| File | Scene |
+| --- | --- |
+| `redesign` | `design.html` |
+| `orders` | `apps.html` |
+| `first` | `build.html` |
+
+The bakery's button reads "Request a cake", not "Order ahead", because taking orders is a custom project and not part of the website membership. The older files in `public/home/fx/` still show the old button. `render.sh` below writes to `fx/`.
+
 ## Render
 
 ```sh

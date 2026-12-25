@@ -1,5 +1,23 @@
 # Design System — SparkTech Studio
 
+## One Lit Window (2026-12-25, current)
+
+Spencer asked to "completely redesign" the site, compared three home pages and picked this one. A dark street at night with one shop lit is the whole idea: **Be The One People Find.** It replaces everything below; the older sections are history.
+
+- **One stylesheet.** `src/site/lit.css` is the only one the public site loads. `site.css`, `daylight.css` and `editorial.css` stay on disk for unmounted pages and load nowhere.
+- **The street is the signature picture** (`Street` in `src/site/ui.jsx`). It sits behind the home headline and behind every closing band, and nowhere else. Two copies of one photograph, one with the shop's lights off. In the hero the lights come on by themselves (CSS). In a closing band they wait until the band is on screen (`Band`). Lit is the default, so it is lit without JavaScript and with reduced motion. Phones get their own crop.
+- **Everything else is white.** Ink `#1a1a18`, one quiet fill `#f4f4f2`, gold `#b8860b` for the mark, focus and progress only. Instrument Sans 400, 500 and 600, Geist Mono for the times. Buttons are ink pills, white on the photograph. No text under 16px.
+- **Home order:** hero; one evening at an example shop (found at 9:42 PM, asked at 9:47 PM, in the inbox at 7:00 AM); apps and AI agents; how a website gets built; the two plans; the checker box; questions; "Turn Your Lights On."
+- **Service pages** open with a picture of the service at work, then keep one column to read (Spencer's 2026-12-11 note). `/services` shows the same pictures as tiles.
+- **Maple & Rye Bakery is one example business** used in every picture, and pages that show it say so.
+- **No price anywhere** (Spencer, 2026-12-25: "Don't mention the price outright in the website."). That covers copy, buttons, search titles and descriptions, structured data, `llms.txt` and the share image. `scripts/prerender.mjs` fails the build if an amount comes back. Say "one flat monthly price" or "a written quote". Whop's checkout and store show the amount.
+- **Say only what the membership covers.** Websites, hosting, maintenance and updates. Taking orders or payments, apps and AI agents are custom projects with a written quote. "Live in days" is about websites. Agents have a person approving what matters. No promised rankings.
+- **No corner assistant.** Spencer had it removed from this site on 2026-11-18.
+
+Photographs in `public/home/window/` (Unsplash License): the street is [GbxCCNb5Oi8](https://unsplash.com/photos/GbxCCNb5Oi8), retouched to remove the real shop's name, web address and phone number, with the sky extended and a lights-off copy made; `search` is [58b2ckydDNw](https://unsplash.com/photos/58b2ckydDNw), graded from day to night; `ask` is [qlGpYENt-ig](https://unsplash.com/photos/qlGpYENt-ig); `morning` is [PS_-DwoNUJ4](https://unsplash.com/photos/PS_-DwoNUJ4). The cake is CC0 (see `scripts/scenes/README.md`, which also covers `redesign`, `orders` and `first`).
+
+Shown and not picked: a page where visitors type their business name and see it on sample sites, and one built around video of people at work.
+
 ## Membership and custom projects (2026-12-11)
 
 Show two vertical offers with checked features and bottom-aligned actions, stacked on phones. The website membership uses the current monthly price and Whop checkout. Custom projects start with a quote and a call. Use Instrument Sans, flat ink buttons, white actions on dark sections and the original bronze mark on white. Keep the spark artwork, descriptive headline, compact footer and direct ownership answer. The compact service selector and dedicated checker section link to the service articles.
