@@ -8,6 +8,7 @@
     "build": "vite build && vite build --config vite.ssr.config.js && node scripts/prerender.mjs",
     "lint": "eslint .",
     "test": "node --test tests/*.test.js",
+    "eval:assistant": "node evals/assistant/run.js",
     "preview": "vite preview",
     "indexnow": "node scripts/indexnow.mjs",
     "whop:site": "node scripts/whop-site.mjs --deploy"
