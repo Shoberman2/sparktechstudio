@@ -22,7 +22,7 @@ test('the files search engines and AI tools read state no amount', () => {
 })
 
 test('the build check catches a price however it is written, and nothing else', () => {
-  const page = ['$500', 'only $ 2,500 to start', 'USD 500', 'US$500', '500 dollars a month', '500 a month', '500/mo', '500 per month', 'the 500 monthly membership', 'the 500 monthly website membership', '500 monthly.', '<p>500 monthly</p>', 'a 500-a-month membership', 'a 500 monthly website subscription', '<p>Only 500 monthly</p><p>Design included</p>', '<meta content="Websites, 500 monthly.">', '&#36;500', '<b>$</b><span>500</span>', '{"@type":"Offer","price":500}', '{"price": "500.00"}', '{"minPrice":1200}']
+  const page = ['$500', 'only $ 2,500 to start', 'USD 500', 'US$500', '500 dollars a month', '500 a month', '500/mo', '500 per month', 'the 500 monthly membership', 'the 500 monthly website membership', '500 monthly.', '<p>500 monthly</p>', 'a 500-a-month membership', 'a 500 monthly website subscription', '<p>Only 500 monthly</p><p>Design included</p>', '<p>Only <strong>500</strong> monthly.</p>', '<meta content="Websites, 500 monthly.">', '&#36;500', '<b>$</b><span>500</span>', '{"@type":"Offer","price":500}', '{"price": "500.00"}', '{"minPrice":1200}']
   for (const s of page) assert.ok(priceInPage(s), `missed in a page: ${s}`)
   const script = ['x="$500 a month"', 'x="$2,500"', 'x="USD 500"', 'x="500 dollars a month"', '{price:500}', '{"price":"500"}']
   for (const s of script) assert.ok(priceInScript(s), `missed in a script: ${s}`)

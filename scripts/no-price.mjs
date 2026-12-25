@@ -10,7 +10,7 @@ const COPY = [
   /\b\d{3,}[\d,]* monthly(?: website)? (?:price|plan|membership|subscription|fee)\b/i, // a 500 monthly membership
 ]
 // "500 monthly" with nothing after it, but not "500 monthly visits"
-const ALONE = /\b\d{3,}[\d,]* monthly(?=\s*(?:[^\s\w<]|$))/i
+const ALONE = /\b\d{3,}[\d,]*\s+monthly(?=\s*(?:[^\s\w<]|$))/i
 // Structured data and code. The free checker's price of 0 is the one exception.
 const FIELD = /["']?\b(?:price|minPrice|maxPrice|lowPrice|highPrice)["']?\s*[:=]\s*["'`]?(?!0\b)\d/i
 
