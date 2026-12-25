@@ -1,0 +1,16 @@
+{
+  "sets": [
+    {
+      "id": "assistant",
+      "name": "What the site assistant tells visitors",
+      "about": "Grades the site's chat assistant on price, ownership, services and next steps. A wrong answer states a price the site keeps out, promises a result, or loses a booked call.",
+      "run": ["npm", "run", "-s", "eval:assistant"],
+      "cases": 39,
+      "bar": 0.9,
+      "asks_ai": true,
+      "keys": ["ANTHROPIC_API_KEY"],
+      "usd": 0.13,
+      "watch": ["api/chat.js", "src/site/facts.js", "evals/assistant"]
+    }
+  ]
+}
