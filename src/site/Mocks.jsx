@@ -16,7 +16,7 @@ export const Device = ({ name, w = 2000, h, alt, eager = false }) => <picture cl
 </picture>
 
 // The same picture in a tile, where it is much smaller. The tile's own words name it.
-export const Shot = ({ name, h }) => <img src={`/home/window/${name}.webp`} srcSet={`/home/window/${name}-s.webp 1100w, /home/window/${name}.webp 2000w`} sizes="(max-width: 700px) 92vw, 760px" alt="" width="2000" height={h} loading="lazy" decoding="async" />
+export const Shot = ({ name, h }) => <img src={`/home/window/${name}.webp`} srcSet={`/home/window/${name}-s.webp 1100w, /home/window/${name}.webp 2000w`} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 760px" alt="" width="2000" height={h} loading="lazy" decoding="async" />
 
 const Lens = () => <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="m12.2 12.2 4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
 

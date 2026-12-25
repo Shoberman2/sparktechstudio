@@ -6,8 +6,9 @@ const NUMBER = '\\d[\\d,]*(?:\\.\\d+)?'
 const COPY = [
   new RegExp(`(?:US\\$|\\$|\\bUSD|€|£)\\s?${NUMBER}`, 'i'), // $500, USD 500, $2,500
   new RegExp(`\\b${NUMBER}\\s?(?:dollars?|bucks|USD)\\b`, 'i'), // 500 dollars
-  /\b\d{2,}[\d,]*\s?(?:\/|a|per|each|every)\s?(?:mo|month|yr|year)\b/i, // 500 a month, 500/mo
-  /\b\d{3,}[\d,]* monthly (?:price|plan|membership|fee|website)\b/i, // a 500 monthly membership, but not "500 monthly visits"
+  /\b\d{2,}[\d,]*[\s-]?(?:\/|a|per|each|every)[\s-]?(?:mo|month|yr|year)\b/i, // 500 a month, 500/mo, a 500-a-month plan
+  // a 500 monthly membership, or "500 monthly." on its own, but not "500 monthly visits"
+  /\b\d{3,}[\d,]* monthly(?: website)? (?:price|plan|membership|fee)\b|\b\d{3,}[\d,]* monthly(?=\s*(?:[^\s\w]|$))/i,
 ]
 // Structured data and code. The free checker's price of 0 is the one exception.
 const FIELD = /["']?\b(?:price|minPrice|maxPrice|lowPrice|highPrice)["']?\s*[:=]\s*["'`]?(?!0\b)\d/i

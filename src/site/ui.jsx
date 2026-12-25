@@ -37,6 +37,8 @@ function Nav({ active, within, over }) {
     return () => { window.removeEventListener('scroll', see); window.removeEventListener('resize', see) }
   }, [over])
   // While the menu is open everything behind it is inert and Tab goes round inside it. Closing hands focus back to Menu.
+  // The page's scroll is held by the stylesheet, never by a style on <body>: Calendly's popup saves that style when it opens
+  // from here and puts it back when it closes, which would leave the page stuck.
   useEffect(() => {
     if (!open) return
     const behind = [...document.querySelectorAll('.st > :not(.nav)')], menu = btn.current
@@ -50,11 +52,9 @@ function Nav({ active, within, over }) {
       stops[i < 0 ? (e.shiftKey ? n - 1 : 0) : (i + (e.shiftKey ? n - 1 : 1)) % n].focus()
     }
     document.addEventListener('keydown', key)
-    document.body.style.overflow = 'hidden'
     return () => {
       behind.forEach(el => { el.inert = false })
       document.removeEventListener('keydown', key)
-      document.body.style.overflow = ''
       menu?.focus({ preventScroll: true })
     }
   }, [open])

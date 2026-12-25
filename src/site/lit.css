@@ -99,7 +99,8 @@ html:has(.st) body { background: #fff; overflow-x: clip; }
 /* Over the home photograph: clear at the top (and it scrolls away with the page if there is no JavaScript), a dark backing
    as soon as the page moves, white once the photograph has gone by. No fade between them: the text and what is behind it
    change together, so neither is ever dark on dark. */
-.st .nav.over::before { transition: none; }
+.st .nav.over::before, .st .nav.over .nav-links a { transition: none; }
+.st .nav.over .btn { transition: transform .18s ease-out, box-shadow .18s ease-out; }
 .st .nav.over { position: fixed; inset: 0 0 auto; color: var(--ink); }
 .st .nav.over.top { position: absolute; }
 .st .nav.over.top::before { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -110,6 +111,8 @@ html:has(.st) body { background: #fff; overflow-x: clip; }
 .st .nav.over:not(.past) .nav-in :focus-visible { outline-color: #fff; }
 
 .st .sheet { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; padding: 0 var(--gutter) 32px; background: #fff; overflow-y: auto; }
+/* The page behind an open menu doesn't scroll */
+html:has(.sheet) body { overflow: hidden; }
 .st .sheet-top { display: flex; align-items: center; justify-content: space-between; flex: none; height: var(--nav-h); color: var(--ink); }
 .st .sheet .menu-btn { display: inline-flex; align-items: center; }
 .st .sheet nav { display: grid; gap: 4px; margin: auto 0; }
