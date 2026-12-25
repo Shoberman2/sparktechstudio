@@ -27,7 +27,7 @@ function Brand() {
 function Nav({ active, within, over }) {
   const [on, setOn] = useState('top') // top | moved | past
   const [open, setOpen] = useState(false)
-  const btn = useRef(null)
+  const btn = useRef(null), sheet = useRef(null)
   const here = k => active === k ? 'page' : within === k ? 'true' : undefined
   useEffect(() => {
     if (!over) return
@@ -36,12 +36,19 @@ function Nav({ active, within, over }) {
     see(); window.addEventListener('scroll', see, { passive: true }); window.addEventListener('resize', see)
     return () => { window.removeEventListener('scroll', see); window.removeEventListener('resize', see) }
   }, [over])
-  // While the menu is open everything behind it is inert, so Tab can't reach it. Closing hands focus back to Menu.
+  // While the menu is open everything behind it is inert and Tab goes round inside it. Closing hands focus back to Menu.
   useEffect(() => {
     if (!open) return
     const behind = [...document.querySelectorAll('.st > :not(.nav)')], menu = btn.current
     behind.forEach(el => { el.inert = true })
-    const key = e => { if (e.key === 'Escape') setOpen(false) }
+    const key = e => {
+      if (e.key === 'Escape') return setOpen(false)
+      if (e.key !== 'Tab') return
+      // Moved by hand, because Safari's Tab skips links unless the visitor has changed a setting
+      const stops = [...sheet.current.querySelectorAll('a, button')], n = stops.length, i = stops.indexOf(document.activeElement)
+      e.preventDefault()
+      stops[i < 0 ? (e.shiftKey ? n - 1 : 0) : (i + (e.shiftKey ? n - 1 : 1)) % n].focus()
+    }
     document.addEventListener('keydown', key)
     document.body.style.overflow = 'hidden'
     return () => {
@@ -51,6 +58,12 @@ function Nav({ active, within, over }) {
       menu?.focus({ preventScroll: true })
     }
   }, [open])
+  // Any link in the menu closes it. Booking waits a moment, so the click has opened Calendly before the link goes away.
+  const follow = e => {
+    const a = e.target.closest('a')
+    if (a && 'book' in a.dataset) setTimeout(() => setOpen(false), 0)
+    else if (a) setOpen(false)
+  }
   return <header className={`nav${over ? ` over ${on}` : ''}`}>
     <div className="nav-in" inert={open}>
       <Brand />
@@ -59,12 +72,14 @@ function Nav({ active, within, over }) {
       </nav>
       <Book className="sm" from="nav" />
       <button ref={btn} type="button" className="menu-btn" aria-expanded={open} aria-controls="menu-sheet" onClick={() => setOpen(true)}>Menu</button>
+      {/* Without JavaScript the button can't open anything, so Menu is a link to the footer, which lists every page */}
+      <noscript><style>{'.st .nav-in > button { display: none }'}</style><a className="menu-btn" href="#links">Menu</a></noscript>
     </div>
-    {open && <div className="sheet" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu">
+    {open && <div ref={sheet} className="sheet" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menu" onClick={follow}>
       <div className="sheet-top"><Brand /><button type="button" className="menu-btn" autoFocus onClick={() => setOpen(false)}>Close</button></div>
       <nav aria-label="Main">
-        <a href="/" onClick={() => setOpen(false)}>Home</a>
-        {LINKS.map(([k, href, label]) => <a key={k} href={href} aria-current={here(k)} onClick={() => setOpen(false)}>{label}</a>)}
+        <a href="/">Home</a>
+        {LINKS.map(([k, href, label]) => <a key={k} href={href} aria-current={here(k)}>{label}</a>)}
       </nav>
       <Book from="menu" />
     </div>}
@@ -77,8 +92,16 @@ function Nav({ active, within, over }) {
 // the same services again, and every one has its own page. The reel still answers /#seo, /#apps and so on.
 // One link per service page. "Website updates" and "Monthly care" share /services/retainers, so it is listed once.
 const PAGES = serviceList.filter((s, i, all) => all.findIndex(x => x.path === s.path) === i)
+// Pages are built ahead of time, so in January the built year is last year's. React keeps the built text while it takes over
+// the page, then this puts the right one in.
+function Year() {
+  const el = useRef(null)
+  useEffect(() => { el.current.textContent = new Date().getFullYear() }, [])
+  return <span ref={el} suppressHydrationWarning>{new Date().getFullYear()}</span>
+}
+
 function Footer() {
-  return <footer className="ft">
+  return <footer className="ft" id="links">
     <div className="ft-wide ft-in reveal">
       <nav aria-label="Services"><h2>Services</h2><a href="/services">All services</a>{PAGES.map(s => <a key={s.path} href={s.path}>{s.nav}</a>)}</nav>
       <nav aria-label="Studio"><h2>Studio</h2><a href="/">Home</a><a href="/#pricing">Plans</a><a href="/systems">System</a><a href="/grader">SEO and GEO checker</a><a href="/partners">Partners</a></nav>
@@ -86,7 +109,7 @@ function Footer() {
       <nav aria-label="Legal"><h2>Legal</h2><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/sitemap.xml">Sitemap</a></nav>
     </div>
     <div className="ft-wide ft-legal">
-      <a href="/" className="ft-mark"><img src="/favicon.svg" width="22" height="22" alt="" /><span>© {new Date().getFullYear()} SparkTech Studios, Inc.</span></a>
+      <a href="/" className="ft-mark"><img src="/favicon.svg" width="22" height="22" alt="" /><span>© <Year /> SparkTech Studios, Inc.</span></a>
     </div>
   </footer>
 }

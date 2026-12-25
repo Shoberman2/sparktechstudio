@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { track } from '@vercel/analytics'
 import { Shell, Street, Book, Join, Sec, Tiles, Faq, JsonLd } from './ui.jsx'
-import { Scene, SearchCard, CakeCard, RequestCard, Chat } from './Mocks.jsx'
+import { Scene, Shot, SearchCard, CakeCard, RequestCard, Chat } from './Mocks.jsx'
 import Path from './Path.jsx'
 import { homeMeta } from '../designs/pages.jsx'
 import { membershipOffer, pricing, WHOP, siteOwnership } from './facts.js'
@@ -13,7 +13,7 @@ import { membershipOffer, pricing, WHOP, siteOwnership } from './facts.js'
 const faq = [
   ['What does SparkTech Studios do?', 'We design and build websites, keep them running, and help them get found on Google and in AI answers. We also build AI agents, apps and startup MVPs.'],
   ['How does a custom project start?', 'Book a call and tell us what you need. We put the deliverables, price, and dates in writing before work starts.'],
-  ['How does the membership work?', pricing.site.scope],
+  ['How does the membership work?', `${pricing.site.scope} Apps and AI agents are custom projects with their own quote.`],
   ['How fast can my site be live?', 'Days, not months. The dates go in the written scope.'],
   ['How do I pay?', 'By card through Whop.'],
   ['What are SEO and GEO?', 'Search engine optimization (SEO) helps people find your site in search results. Generative engine optimization (GEO) helps tools like ChatGPT and Perplexity understand and cite your site.'],
@@ -51,7 +51,7 @@ const evening = [
 ]
 
 const bigger = [
-  { id: 'apps', name: 'Apps', line: 'Orders, customers and schedules in one place.', href: '/services/web-app-development', pic: <img src="/home/window/orders.webp" alt="" width="2000" height="1288" loading="lazy" decoding="async" /> },
+  { id: 'apps', name: 'Apps', line: 'Orders, customers and schedules in one place.', href: '/services/web-app-development', pic: <Shot name="orders" h={1288} /> },
   { id: 'agents', name: 'AI Agents', line: 'They answer and sort. You approve what matters.', href: '/services/ai-agents', pic: <Chat /> },
 ]
 

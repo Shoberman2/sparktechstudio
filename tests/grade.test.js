@@ -31,3 +31,13 @@ test('a name that points inside is refused, and one that does not exist is repor
   assert.equal(gone.status, 422)
   assert.match(gone.body.error, /could not reach that site/)
 })
+
+test('a failed grade never writes the address to the logs', async t => {
+  const lines = []
+  t.mock.method(console, 'error', (...args) => lines.push(args.join(' ')))
+  const lookup = mock.method(dns, 'lookup', (host, _options, done) => done(Object.assign(new Error(`getaddrinfo ENOTFOUND ${host}`), { code: 'ENOTFOUND' })))
+  t.after(() => lookup.mock.restore())
+  await ask({ url: 'https://quiet-shop.example/orders?id=5' })
+  assert.equal(lines.length, 1)
+  assert.doesNotMatch(lines[0], /quiet-shop|orders|id=5/)
+})

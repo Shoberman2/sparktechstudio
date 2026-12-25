@@ -2,7 +2,7 @@ import { workSlugs, pricing, EMAIL, BOOK } from '../designs/content.jsx'
 import { services, industry, locations, pricingPage, partnersPage, steps, customSteps } from '../designs/pages.jsx'
 import { serviceList, siteOwnership, clients, scoped, SITE, membershipOffer, WHOP } from './facts.js'
 import { Shell, PageHead, Sec, ProductRows, Client, List, Flow, Prices, Tiles, Faq, Links, JsonLd, Book, Join } from './ui.jsx'
-import { Scene, Device, AgentMock, SearchMock, UpdateMock, AppMock, SearchCard, UpdateCard, DraftCard, Chat } from './Mocks.jsx'
+import { Scene, Device, Shot, AgentMock, SearchMock, UpdateMock, AppMock, SearchCard, UpdateCard, DraftCard, Chat } from './Mocks.jsx'
 import Grader from './Grader.jsx'
 import { CHECKS } from '../lib/grade.js'
 
@@ -77,15 +77,14 @@ function Related({ path }) {
 
 // The hub's tiles. Website updates and Monthly care share a page, so that page gets one tile.
 const tile = (slug, pic) => { const x = serviceList.find(v => v.slug === slug); return { name: x.nav, line: x.line, href: x.path, pic } }
-const shot = (name, h) => <img src={`/home/window/${name}.webp`} alt="" width="2000" height={h} loading="lazy" decoding="async" />
 const tiles = [
-  tile('web-design', shot('redesign', 1149)),
+  tile('web-design', <Shot name="redesign" h={1149} />),
   tile('ai-agents', <Chat />),
   tile('website-updates', <Scene img="morning" w={1800} h={1200} at="76% 30%"><UpdateCard /></Scene>),
   tile('seo-aeo', <Scene img="search" w={1800} h={1196} at="50% 40%"><SearchCard /></Scene>),
   tile('ai-app-development', <Scene img="cake-tall" w={960} h={1200} at="50% 22%"><DraftCard /></Scene>),
-  tile('web-app-development', shot('orders', 1288)),
-  tile('startup-mvp', shot('first', 1250)),
+  tile('web-app-development', <Shot name="orders" h={1288} />),
+  tile('startup-mvp', <Shot name="first" h={1250} />),
 ]
 // One short paragraph per service on the hub, taken from that service page's own lede (and its "how", where it has one).
 // Website updates and Monthly care share a page, so each page appears once.
@@ -110,7 +109,7 @@ export function ServicesHub() {
     <JsonLd data={faqLd(hubFaq)} />
     <PageHead h1="What We Build" lede="Websites, AI agents, updates and search, plus the apps around them." cta={false} />
     {/* 2026-11-24: Book a call first, then the Whop membership (Spencer: "Add it, keep Book a call first") */}
-    <Sec className="first"><Tiles items={tiles} className="all" />{EXAMPLE}<p className="note reveal">{scoped}</p>{WHOP.checkoutReady && <div className="actions reveal"><Book from="services-hub" /><Join from="services-hub" /></div>}</Sec>
+    <Sec className="first"><h2 className="sr">Our Services</h2><Tiles items={tiles} className="all" />{EXAMPLE}<p className="note reveal">{scoped}</p>{WHOP.checkoutReady && <div className="actions reveal"><Book from="services-hub" /><Join from="services-hub" /></div>}</Sec>
     <Sec title="What Each One Is"><List items={hubServices} /></Sec>
     <Sec title="Common Questions"><Faq items={hubFaq} /></Sec>
   </Shell>

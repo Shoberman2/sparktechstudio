@@ -123,7 +123,9 @@ export default function Grader({ where = 'page' }) {
       setResult({ ...graded, url: page.url })
       setState('done')
       track('grader_done', { where: how, score: graded.score })
-      requestAnimationFrame(() => out.current?.focus())
+      // The score goes to the top of the screen. Focus alone isn't enough: the report is taller than a phone, and Chrome
+      // then scrolls to the middle of it, past the score.
+      requestAnimationFrame(() => { out.current?.focus({ preventScroll: true }); out.current?.scrollIntoView({ block: 'start' }) })
     } catch (err) {
       setError(err.message)
       setState('error')
@@ -155,6 +157,8 @@ export default function Grader({ where = 'page' }) {
       <button className="btn" type="submit" disabled={state === 'running'}>{state === 'running' ? 'Checking' : 'Check my website'}</button>
     </form>
 
+    <noscript><p className="gr-error">The checker needs JavaScript. Turn it on in your browser to run it.</p></noscript>
+
     {(state === 'running' || state === 'done') && <Flow stages={stages} host={host} />}
     {state === 'running' && <p className="gr-hint">This takes a few seconds.</p>}
 
@@ -176,23 +180,23 @@ export default function Grader({ where = 'page' }) {
       </div>
 
       {result.fixes.length > 0 ? <>
-        <h3 className="gr-h">What To Fix First</h3>
+        <h2 className="gr-h">What To Fix First</h2>
         <ul className="gr-fixes">{result.fixes.map((f, i) => <li key={f.id} style={{ '--i': i }}>
           <p className={`gr-impact is-${f.impact.split(' ')[0].toLowerCase()}`}>{f.impact}<span>{f.group === 'aeo' ? 'GEO' : 'SEO'}</span></p>
-          <h4>{f.title}</h4>
+          <h3>{f.title}</h3>
           <p>{f.fix}</p>
           {f.detail && <p className="gr-detail">{f.detail}</p>}
         </li>)}</ul>
-      </> : <p className="gr-clean">Nothing to fix. Every check passed.</p>}
+      </> : <p className="gr-clean">{result.skipped.length ? 'Nothing to fix. Every check we could run passed.' : 'Nothing to fix. Every check passed.'}</p>}
 
       {result.passed.length > 0 && <>
-        <h3 className="gr-h">What Is Working</h3>
+        <h2 className="gr-h">What Is Working</h2>
         <ul className="gr-pass">{result.passed.map((p, i) => <li key={p.id} style={{ '--i': i }}><Check /><span>{p.title}{p.detail && <small className="gr-detail">{p.detail}</small>}</span></li>)}</ul>
       </>}
       {result.skipped.map(s => <p key={s.id} className="gr-skip">{s.title}, so it is left out of the score.</p>)}
 
       <div className="gr-cta">
-        <h3>Want Us To Fix These?</h3>
+        <h2>Want Us To Fix These?</h2>
         <p>Tell us what you need built or maintained. We offer project packages and monthly support.</p>
         <div className="actions">
           <Book from={`grader-${from}`} />

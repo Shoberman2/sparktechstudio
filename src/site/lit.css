@@ -97,7 +97,9 @@ html:has(.st) body { background: #fff; overflow-x: clip; }
 .st .nav-links a[aria-current] { font-weight: 600; }
 .st .menu-btn { display: none; min-width: 44px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: inherit; font: 600 16px var(--sans); cursor: pointer; }
 /* Over the home photograph: clear at the top (and it scrolls away with the page if there is no JavaScript), a dark backing
-   as soon as the page moves, white once the photograph has gone by. */
+   as soon as the page moves, white once the photograph has gone by. No fade between them: the text and what is behind it
+   change together, so neither is ever dark on dark. */
+.st .nav.over::before { transition: none; }
 .st .nav.over { position: fixed; inset: 0 0 auto; color: var(--ink); }
 .st .nav.over.top { position: absolute; }
 .st .nav.over.top::before { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -109,7 +111,7 @@ html:has(.st) body { background: #fff; overflow-x: clip; }
 
 .st .sheet { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; padding: 0 var(--gutter) 32px; background: #fff; overflow-y: auto; }
 .st .sheet-top { display: flex; align-items: center; justify-content: space-between; flex: none; height: var(--nav-h); color: var(--ink); }
-.st .sheet .menu-btn { display: block; }
+.st .sheet .menu-btn { display: inline-flex; align-items: center; }
 .st .sheet nav { display: grid; gap: 4px; margin: auto 0; }
 .st .sheet nav a { display: flex; align-items: center; min-height: 60px; color: var(--ink); font-size: 40px; font-weight: 600; letter-spacing: -.04em; }
 .st .sheet .btn { flex: none; min-height: 56px; }
@@ -169,17 +171,20 @@ html:has(.st) body { background: #fff; overflow-x: clip; }
 .st .tiles li:nth-child(3n + 2) { grid-column: span 2; }
 .st .tiles.all li { grid-column: span 2; }
 .st .tiles.all li:is(:nth-child(1), :nth-child(4)) { grid-column: span 4; }
-.st .tiles a { display: block; }
+/* The picture takes the height its row needs, so the texts in the AI agents tile are never cut off. Two lines are kept for
+   every caption, so the pictures in a row end level. */
+.st .tiles a { display: grid; grid-template-rows: 1fr auto auto; height: 100%; }
 .st .tiles a > h3 { margin: 20px 6px 4px; }
-.st .tiles a > p { margin-inline: 6px; }
-.st .tile-pic { height: clamp(300px, 36vw, 480px); border-radius: 28px; background: var(--plate); overflow: hidden; }
-.st .tiles.all .tile-pic { height: clamp(290px, 32vw, 420px); }
-.st .tiles.all li:nth-child(n + 5) .tile-pic { height: 300px; }
-.st .tile-pic > img { width: 100%; height: 100%; object-fit: contain; transition: transform .5s ease-out; }
+.st .tiles a > p { min-height: 3.2em; margin-inline: 6px; }
+.st .tile-pic { position: relative; display: grid; min-height: clamp(300px, 36vw, 480px); border-radius: 28px; background: var(--plate); overflow: hidden; }
+.st .tiles.all .tile-pic { min-height: clamp(290px, 32vw, 420px); }
+.st .tiles.all li:nth-child(n + 5) .tile-pic { min-height: 300px; }
+.st .tile-pic > :is(img, .scene) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.st .tile-pic > img { object-fit: contain; transition: transform .5s ease-out; }
 .st .tile-pic .scene { border-radius: 0; }
 .st .tiles a:hover .tile-pic > img { transform: scale(1.02); }
 .st .tiles a:focus-visible { border-radius: 28px; }
-.st .chat { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; width: min(320px, 84%); height: 100%; margin: 8% auto 0; padding: 26px 16px 0; border: 9px solid #2b2b29; border-bottom: 0; border-radius: 44px 44px 0 0; background: #fff; color: var(--ink); font-size: 16px; line-height: 1.35; text-align: left; }
+.st .chat { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; width: min(320px, 84%); margin: clamp(20px, 8%, 32px) auto 0; padding: 26px 16px 24px; border: 9px solid #2b2b29; border-bottom: 0; border-radius: 44px 44px 0 0; background: #fff; color: var(--ink); font-size: 16px; line-height: 1.35; text-align: left; }
 .st .chat p { max-width: 86%; margin: 0; padding: 10px 14px; border-radius: 19px; background: #efeeea; }
 .st .chat p:first-child { align-self: center; padding: 0 0 4px; background: none; }
 .st .chat .me { align-self: flex-end; background: var(--ink); color: #fff; }
@@ -355,7 +360,7 @@ html.rv .st .path-rail li:not(.done) .rc path { stroke-dashoffset: 1; }
 .st .gr-h { margin-top: 52px; font-size: clamp(26px, 2.6vw, 34px); letter-spacing: -.03em; }
 .st .gr-fixes { display: grid; gap: 12px; margin-top: 22px; }
 .st .gr-fixes li { padding: 22px 26px; border-radius: 20px; background: var(--dim); animation: rise .5s var(--ease) both; animation-delay: calc(var(--i) * 90ms + .3s); }
-.st .gr-fixes h4 { margin: 2px 0 6px; font-size: 20px; letter-spacing: -.02em; line-height: 1.3; }
+.st .gr-fixes h3 { margin: 2px 0 6px; font-size: 20px; letter-spacing: -.02em; line-height: 1.3; }
 .st .gr-impact { color: var(--ink-3); font-size: 16px; font-weight: 600; }
 .st .gr-impact.is-high { color: var(--gold-text); }
 .st .gr-impact span { margin-left: 10px; color: var(--ink-3); font-weight: 500; }
@@ -367,7 +372,7 @@ html.rv .st .path-rail li:not(.done) .rc path { stroke-dashoffset: 1; }
 .st .gr .gr-clean, .st .gr .gr-skip { margin-top: 24px; }
 .st .gr .gr-skip { color: var(--ink-3); font-size: 16px; }
 .st .gr-cta { margin-top: 60px; text-align: center; }
-.st .gr-cta h3 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -.035em; line-height: 1.05; }
+.st .gr-cta h2 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -.035em; line-height: 1.05; }
 .st .gr .gr-cta p { max-width: 34em; margin: 14px auto 0; }
 .st .gr-cta .actions { margin-top: 24px; }
 
@@ -387,11 +392,20 @@ html.rv .st .reveal.in { opacity: 1; transform: none; }
 html.rv .st .reveal :is(.card, .chat) { opacity: 0; transform: translateY(16px); transition: opacity .6s ease-out .45s, transform .6s ease-out .45s; }
 html.rv .st .reveal.in :is(.card, .chat) { opacity: 1; transform: none; }
 
+@media (max-width: 1100px) {
+  .st .night { grid-template-columns: 1.1fr 1fr 1fr; }
+  .st .night .scene { padding: 14px; }
+  .st .night .card-item { grid-template-columns: 64px 1fr; gap: 12px; }
+  .st .night .card-item img { width: 64px; height: 64px; }
+  .st .tiles li:nth-child(n), .st .tiles.all li:nth-child(n) { grid-column: span 3; }
+  .st .tiles.all li:last-child { grid-column: span 6; }
+}
+
 @media (max-width: 900px) {
   .st { --nav-h: 64px; }
   .st .nav-in { grid-template-columns: 1fr auto auto; gap: 14px; }
   .st .nav-links { display: none; }
-  .st .menu-btn { display: block; }
+  .st .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
   .st .brand { font-size: 17px; }
 
   /* The headline at the top, the buttons at the bottom, the lit shop between them */
@@ -419,9 +433,9 @@ html.rv .st .reveal.in :is(.card, .chat) { opacity: 1; transform: none; }
 @media (max-width: 700px) {
   .st .tiles, .st .tiles.all { grid-template-columns: minmax(0, 1fr); }
   .st .tiles li:nth-child(n), .st .tiles.all li:nth-child(n) { grid-column: auto; }
-  .st .tile-pic, .st .tiles.all .tile-pic, .st .tiles.all li:nth-child(n + 5) .tile-pic { height: 270px; }
-  .st .tile-pic:has(.chat), .st .tiles.all .tile-pic:has(.chat) { height: 440px; }
-  .st .tile-pic:has(.scene), .st .tiles.all .tile-pic:has(.scene), .st .tiles.all li:nth-child(n + 5) .tile-pic:has(.scene) { height: 380px; }
+  .st .tiles a > p { min-height: 0; }
+  .st .tile-pic, .st .tiles.all .tile-pic, .st .tiles.all li:nth-child(n + 5) .tile-pic { min-height: 270px; }
+  .st .tile-pic:has(.scene), .st .tiles.all .tile-pic:has(.scene), .st .tiles.all li:nth-child(n + 5) .tile-pic:has(.scene) { min-height: 380px; }
 
   /* The photograph on top, the card over its bottom edge */
   .st .scene.wide { display: block; min-height: 0; padding: 0; border-radius: 0; background: none; overflow: visible; }

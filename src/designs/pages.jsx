@@ -81,7 +81,7 @@ export const services = [
     h1: 'A Website That Looks Like You Mean It',
     lede: 'Your site is the first meeting most people have with you. We design and build sites that load fast, read clearly, and turn a visit into a call.',
     points: [
-      ['Designed, not templated', 'Type, layout and motion made for your company, built by the people who designed it.'],
+      ['Designed from scratch', 'Type, layout and motion made for your company, built by the people who designed it.'],
       ['Found in search', 'Clear page titles and a sitemap, set up before launch.'],
       ['Yours to edit', 'A CMS for the pages you change often, so updates don’t wait on us.'],
     ],
@@ -113,7 +113,7 @@ export const services = [
     points: [
       ['Fixes', 'If something on your site breaks, we fix it.'],
       ['Your updates', 'Send the change you want, like new text, photos, prices or a new page, and we make it.'],
-      ['New features', 'Ask for something new and we build it.'],
+      ['New features', 'Ask for something new on your site and we build it.'],
       ['Found in search', 'We keep your titles, sitemap and business facts current for Google and AI answers.'],
     ],
     cases: ['utern', 'ballotwatch'],
@@ -169,7 +169,7 @@ const faqs = {
   ],
   retainers: [
     ['What does it cost?', 'Maintenance and your updates are part of the same flat monthly price.'],
-    ['What stack do you work on?', `The sites and apps we build. Anything else is settled in the written scope.`],
+    ['What stack do you work on?', `The websites we build. Anything else is settled in the written scope.`],
     siteOwnership,
   ],
 }
