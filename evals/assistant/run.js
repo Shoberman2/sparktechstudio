@@ -24,9 +24,9 @@ for (const [n, c] of cases.entries()) {
   if (!reply.ok && log.replies === answers) stop(`"${turns.at(-1)}" could not be asked. ${log.trouble || reply.error}`)
 
   const found = problems(c, reply.reply ?? '')
-  const line = `${turns.at(-1).slice(0, 80)}: ${[...new Set(found.map(f => f.why))].join(', ')}`.slice(0, 199)
+  const line = `asked "${turns.at(-1).slice(0, 80)}": ${[...new Set(found.map(f => f.why))].join(', ')}`.slice(0, 199)
   if (found.length) (found.some(f => f.never) ? never : wrong).push(line)
-  if (!out) console.log(found.length ? `\nWRONG  ${line}\n       it said: ${reply.reply}\n       right:   ${c.answer}\n` : `right  ${turns.at(-1)}`)
+  if (!out) console.log(found.length ? `\nWRONG  ${line}\n       it said: ${reply.reply ?? 'nothing'}\n       right:   ${c.answer}\n` : `right  ${turns.at(-1)}`)
 }
 
 const result = { right: cases.length - wrong.length - never.length, of: cases.length, wrong: wrong.slice(0, 20), never: never.slice(0, 20), usd: Number(log.usd.toFixed(4)) }
