@@ -15,11 +15,11 @@ const mrDesktop = (extra = '') => `<div class="mr mr-d">
   <div class="mr-hero" style="height: 620px">
     <img src="photos/croissant-tray.jpg" alt="">
     <div class="mr-nav" style="padding: 28px 56px"><span class="mr-word" style="font-size: 28px">Maple &amp; Rye</span>
-      <span style="display:flex;align-items:center;gap:36px;font-size:17px;font-weight:500"><span>Menu</span><span>Cakes</span><span>Visit</span><span class="mr-btn" style="padding:12px 22px;font-size:16px">Order ahead</span></span></div>
+      <span style="display:flex;align-items:center;gap:36px;font-size:17px;font-weight:500"><span>Menu</span><span>Cakes</span><span>Visit</span><span class="mr-btn" style="padding:12px 22px;font-size:16px">Request a cake</span></span></div>
     <div style="position:absolute;left:56px;bottom:60px;z-index:1">
       <h1 style="font-size:104px;max-width:8em">Baked Before Sunrise.</h1>
       <p style="margin-top:20px;font-size:21px;opacity:.92">Sourdough, croissants and cakes, out of the oven by 7am.</p>
-      <div style="display:flex;gap:12px;margin-top:30px"><span class="mr-btn" style="padding:16px 30px;font-size:17px">Order ahead</span><span class="mr-btn" style="padding:16px 30px;font-size:17px;background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)">See the menu</span></div>
+      <div style="display:flex;gap:12px;margin-top:30px"><span class="mr-btn" style="padding:16px 30px;font-size:17px">Request a cake</span><span class="mr-btn" style="padding:16px 30px;font-size:17px;background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)">See the menu</span></div>
     </div>
   </div>
   <div style="padding: 52px 56px 0">
@@ -35,7 +35,7 @@ const mrMobile = (extra = '') => `<div class="mr mr-m" style="position:absolute;
     <div style="position:absolute;left:22px;right:22px;bottom:34px;z-index:1">
       <h1 style="font-size:52px">Baked Before Sunrise.</h1>
       <p style="margin-top:14px;font-size:17px;line-height:1.4;opacity:.92">Sourdough, croissants and cakes, out of the oven by 7am.</p>
-      <span class="mr-btn" style="margin-top:22px;width:100%;height:52px;font-size:17px">Order ahead</span>
+      <span class="mr-btn" style="margin-top:22px;width:100%;height:52px;font-size:17px">Request a cake</span>
     </div>
   </div>
   <div style="padding: 26px 22px 0">

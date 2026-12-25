@@ -34,24 +34,24 @@ export const SOCIALS = [
   { name: 'TikTok', url: '' },
 ]
 
-// The $500 website membership remains the standard offer. Custom packages have a written scope and quote.
+// The website membership remains the standard offer. Custom packages have a written scope and quote.
+// The amount is never stated on the site (Spencer, 2026-12-25: "Don't mention the price outright in the website."). That
+// covers page copy, buttons, search titles and descriptions, structured data, llms.txt and the share image. People see it
+// on Whop's checkout and store, or on a call. scripts/prerender.mjs fails the build if an amount comes back.
 export const pricing = {
-  site: { name: 'Website Membership', price: '$500', unit: 'a month', scope: 'The $500 monthly website membership covers design, hosting, maintenance and updates, with no build fee.', short: 'Design, hosting, maintenance and updates.' },
+  site: { name: 'Website Membership', unit: 'a month', scope: 'One flat monthly price covers design, hosting, maintenance and updates, with no build fee.', short: 'Design, hosting, maintenance and updates.' },
 }
-export const customQuote = 'Get a written scope and quote for a specific build.'
-export const scoped = 'Choose the $500 monthly website membership or book a call for a custom project package.'
+export const customQuote = 'It depends on what we build. You get a written scope and quote after a call.'
+export const scoped = 'The website membership is one flat monthly price. A custom project gets a written quote after a call.'
 
-// The membership as a schema.org Offer. The price is per month (UN/CEFACT unitCode MON). No billingDuration: that
-// would read as a one-month contract, and the membership is month to month with no end date.
+// The membership as a schema.org Offer. It carries no price: search engines and AI tools quote structured data word for
+// word, and the site doesn't state the amount (see `pricing`).
 export const membershipOffer = {
   '@type': 'Offer',
   '@id': `${SITE}/#membership`,
   name: 'Website Membership',
   description: pricing.site.scope,
   url: WHOP.checkoutReady ? WHOP.product : `${SITE}/#pricing`,
-  price: 500,
-  priceCurrency: 'USD',
-  priceSpecification: { '@type': 'UnitPriceSpecification', price: 500, priceCurrency: 'USD', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON', unitText: 'month' } },
   availability: 'https://schema.org/InStock',
   seller: { '@id': `${SITE}/#org` },
 }
@@ -92,7 +92,7 @@ export function knowledge() {
     'SparkTech Studios is an independent studio. Never name the founder or any person at the studio. Do not state a city or location for the studio. Legal entity: SparkTech Studios, Inc. It builds websites, sets up AI agents, and does SEO and GEO for businesses, and builds out startups. Not affiliated with sparktechstudios.com (Ontario).',
     'Services: ' + serviceList.map(s => `${s.nav} (${s.line})`).join('; ') + '.',
     'AI agents: we set up AI agents that do real work for a business, like answering questions, sorting requests and following up, with a person approving what matters.',
-    'Prices: ' + pricing.site.scope + ' For custom projects, book a call for a written scope and quote. Never invent a custom price.',
+    'Prices: ' + pricing.site.scope + ' For custom projects, book a call for a written scope and quote. Never state an amount for the membership or a custom project. If someone asks how much, say the membership is one flat monthly price and point them to Book a call.',
     'Clients own their websites. How a project runs: a call, then a written scope (what we build, what it costs, when; ownership, access and support are spelled out there), then build and launch. Maintenance and updates are part of the same monthly price.',
     'SEO and GEO: we help a business get found on Google (SEO) and named in AI answers from tools like ChatGPT and Perplexity (GEO). We fix the site basics, write pages that answer real customer questions, and make the business facts easy for AI tools to cite. The scope says which work is included. Never promise rankings or results. Details on /services/seo-aeo.',
     'We build out startups. Do not name or list any product, startup or company we have built; if asked, say we can talk through past work on a call.',

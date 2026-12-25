@@ -16,7 +16,7 @@ export const CHECKS = [
   // AEO: named in answers from ChatGPT, Claude, Perplexity and Google AI (30 points)
   { id: 'ai', group: 'aeo', label: 'Open to AI tools', weight: 8 },
   { id: 'schema', group: 'aeo', label: 'Structured data', weight: 6 },
-  { id: 'entity', group: 'aeo', label: 'Who you are, in a form AI can quote', weight: 5 },
+  { id: 'entity', group: 'aeo', label: 'Who you are in a form AI can quote', weight: 5 },
   { id: 'text', group: 'aeo', label: 'Readable without JavaScript', weight: 5 },
   { id: 'faq', group: 'aeo', label: 'Answers to customer questions', weight: 4 },
   { id: 'llms', group: 'aeo', label: 'An llms.txt file', weight: 2 },

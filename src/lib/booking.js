@@ -36,6 +36,24 @@ const bookLink = e => (e.target instanceof Element ? e.target.closest('a[data-bo
 // Only Calendly links open in the popup; the email fallback in BOOK (when no Calendly link is set) stays a mailto link
 const isCalendly = href => /^https:\/\/calendly\.com\//.test(href)
 
+// When the popup closes, the keyboard goes back to the button that opened it, or to Menu if that button was in the menu
+// (which closes as the popup opens). Without this it starts again from the top of the page.
+function returnFocus(a) {
+  let shown = false
+  const watch = new MutationObserver(() => {
+    if (document.querySelector('.calendly-overlay')) { shown = true; return }
+    if (!shown) return
+    watch.disconnect()
+    // A moment later, once Calendly has let go of the page behind it, and only if nothing else has taken the focus
+    setTimeout(() => {
+      if (document.activeElement && document.activeElement !== document.body) return
+      const to = a.isConnected ? a : document.querySelector('.nav .menu-btn')
+      to?.focus({ preventScroll: true })
+    }, 0)
+  })
+  watch.observe(document.body, { childList: true })
+}
+
 export function initBooking() {
   if (typeof window === 'undefined') return
   // Bubble phase, so initUtm (capture phase) has already put the visitor's utm_* params on the href
@@ -46,6 +64,7 @@ export function initBooking() {
     // Only take over when the widget is ready; otherwise the link opens Calendly in a new tab as it always has
     if (!window.Calendly?.initPopupWidget) { load(); return }
     e.preventDefault()
+    returnFocus(a)
     window.Calendly.initPopupWidget({ url: a.href })
   })
   // Fetch the widget now (it is small and async), and again when someone heads for a booking link if that failed

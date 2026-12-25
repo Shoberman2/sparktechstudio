@@ -81,10 +81,14 @@ function Score({ score }) {
   </div>
 }
 
-// Only something that looks like a website address runs on its own; anything else waits for the visitor
-const linkSite = () => {
-  const site = (new URLSearchParams(window.location.search).get('url') || '').trim().slice(0, 300)
-  return /^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?([/?#].*)?$/i.test(site) ? site : ''
+// The address the page was opened with. From the home page's box (from=home, 2026-12-25) the visitor typed it, so it runs
+// as typed and a mistake gets the checker's own message. From an outreach link only something that looks like a website
+// address runs on its own; anything else waits for the visitor.
+const opened = () => {
+  const q = new URLSearchParams(window.location.search)
+  const site = (q.get('url') || '').trim().slice(0, 300)
+  if (site && q.get('from') === 'home') return [site, 'home']
+  return /^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?([/?#].*)?$/i.test(site) ? [site, 'link'] : []
 }
 
 const fresh = () => STAGES.map((s, i) => ({ ...s, state: i === 0 ? 'active' : 'wait', note: '' }))
@@ -96,7 +100,7 @@ export default function Grader({ where = 'page' }) {
   const [host, setHost] = useState('')
   const [error, setError] = useState('')
   const [result, setResult] = useState(null)
-  const [from, setFrom] = useState(where) // where this run started: this page's `where`, or `link`
+  const [from, setFrom] = useState(where) // where this run started: this page's `where`, `home` or `link`
   const out = useRef(null)
   const set = (k, state, note = '') => setStages(all => all.map(s => s.k === k ? { ...s, state, note } : s))
 
@@ -119,7 +123,9 @@ export default function Grader({ where = 'page' }) {
       setResult({ ...graded, url: page.url })
       setState('done')
       track('grader_done', { where: how, score: graded.score })
-      requestAnimationFrame(() => out.current?.focus())
+      // The score goes to the top of the screen. Focus alone isn't enough: the report is taller than a phone, and Chrome
+      // then scrolls to the middle of it, past the score.
+      requestAnimationFrame(() => { out.current?.focus({ preventScroll: true }); out.current?.scrollIntoView({ block: 'start' }) })
     } catch (err) {
       setError(err.message)
       setState('error')
@@ -133,12 +139,12 @@ export default function Grader({ where = 'page' }) {
     start(site, where)
   }
 
-  // A personal checker link: run once for the address in ?url=, as if the visitor had typed it. Started from a timer
-  // that the cleanup cancels, so React's development double-mount still runs it exactly once.
+  // The home page's box or a personal checker link: run once for the address in ?url=, as if the visitor had typed it
+  // here. Started from a timer that the cleanup cancels, so React's development double-mount still runs it exactly once.
   useEffect(() => {
-    const site = where === 'page' ? linkSite() : ''
+    const [site, how] = where === 'page' ? opened() : []
     if (!site) return
-    const t = setTimeout(() => { setUrl(site); start(site, 'link') }, 0)
+    const t = setTimeout(() => { setUrl(site); start(site, how) }, 0)
     return () => clearTimeout(t)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps -- once, when the page opens
 
@@ -150,6 +156,8 @@ export default function Grader({ where = 'page' }) {
       <input id={`gr-url-${where}`} name="url" inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck="false" autoComplete="url" placeholder="yourbusiness.com" required maxLength={300} value={url} onChange={e => setUrl(e.target.value)} />
       <button className="btn" type="submit" disabled={state === 'running'}>{state === 'running' ? 'Checking' : 'Check my website'}</button>
     </form>
+
+    <noscript><p className="gr-error">The checker needs JavaScript. Turn it on in your browser to run it.</p></noscript>
 
     {(state === 'running' || state === 'done') && <Flow stages={stages} host={host} />}
     {state === 'running' && <p className="gr-hint">This takes a few seconds.</p>}
@@ -172,23 +180,23 @@ export default function Grader({ where = 'page' }) {
       </div>
 
       {result.fixes.length > 0 ? <>
-        <h3 className="gr-h">What To Fix First</h3>
+        <h2 className="gr-h">What To Fix First</h2>
         <ul className="gr-fixes">{result.fixes.map((f, i) => <li key={f.id} style={{ '--i': i }}>
           <p className={`gr-impact is-${f.impact.split(' ')[0].toLowerCase()}`}>{f.impact}<span>{f.group === 'aeo' ? 'GEO' : 'SEO'}</span></p>
-          <h4>{f.title}</h4>
+          <h3>{f.title}</h3>
           <p>{f.fix}</p>
           {f.detail && <p className="gr-detail">{f.detail}</p>}
         </li>)}</ul>
-      </> : <p className="gr-clean">Nothing to fix. Every check passed.</p>}
+      </> : <p className="gr-clean">{result.skipped.length ? 'Nothing to fix. Every check we could run passed.' : 'Nothing to fix. Every check passed.'}</p>}
 
       {result.passed.length > 0 && <>
-        <h3 className="gr-h">What Is Working</h3>
+        <h2 className="gr-h">What Is Working</h2>
         <ul className="gr-pass">{result.passed.map((p, i) => <li key={p.id} style={{ '--i': i }}><Check /><span>{p.title}{p.detail && <small className="gr-detail">{p.detail}</small>}</span></li>)}</ul>
       </>}
       {result.skipped.map(s => <p key={s.id} className="gr-skip">{s.title}, so it is left out of the score.</p>)}
 
       <div className="gr-cta">
-        <h3>Want Us To Fix These?</h3>
+        <h2>Want Us To Fix These?</h2>
         <p>Tell us what you need built or maintained. We offer project packages and monthly support.</p>
         <div className="actions">
           <Book from={`grader-${from}`} />

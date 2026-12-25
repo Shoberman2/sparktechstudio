@@ -275,7 +275,8 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true, ...page })
   } catch (err) {
     const msg = String(err?.message || err)
-    console.error('grade failed', input, msg)
+    // Only the kind of failure is logged, never the address: network errors name the site they couldn't reach (/privacy)
+    console.error('grade failed:', /^(blocked|not a web page|status \d+)$/.test(msg) ? msg : err?.cause?.code || err?.code || 'unreachable')
     if (msg === 'blocked') return res.status(400).json({ ok: false, error: 'We can only grade public websites.' })
     if (/^status /.test(msg)) return res.status(422).json({ ok: false, error: `That site answered with an error (${msg.slice(7)}). Check the address and try again.` })
     if (msg === 'not a web page') return res.status(422).json({ ok: false, error: 'That address did not return a web page.' })
